@@ -2,191 +2,252 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>How to Play — Mafia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap">
 <style>
   :root {
-    --bg: #14161a;
-    --panel: #1e2127;
-    --panel2: #23262c;
-    --line: #2c3037;
-    --accent: #b5504f;
-    --accent2: #c9a24b;
-    --text: #e9e7e2;
-    --muted: #8b8f98;
-    --green: #4f9b6e;
-    --blue: #4f7fb5;
-    --bodyguard: #6b8fa3;
-    --cupid: #d47a9c;
-    --necromancer: #8a5fc9;
+    --bg: #120f14; --panel: #1b161c; --panel2: #241d25; --line: #3a3138;
+    --blood: #a3242a; --gold: #c9a54a; --ink: #efe6d6; --mute: #a99f95; --cream: #efe6d6; --brown: #221a1c;
   }
   * { box-sizing: border-box; }
+  html { background: #120f14; }
   body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding: 20px 16px 60px;
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font: 16px/1.6 "Josefin Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(ellipse at 50% -10%, #2a1c2c, #120f14 60%) fixed, #120f14;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 60px max(16px, env(safe-area-inset-left));
   }
-  .wrap { max-width: 640px; margin: 0 auto; }
-  a.back {
-    display: inline-block;
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    margin-bottom: 14px;
-  }
-  h1 { font-size: 1.5rem; color: var(--accent2); margin: 0 0 6px 0; }
-  p.sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 22px 0; line-height: 1.5; }
-  h2 { font-size: 1.1rem; color: var(--accent2); margin: 30px 0 12px 0; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-  .card p { margin: 0 0 8px 0; font-size: 0.92rem; line-height: 1.55; }
-  .card p:last-child { margin-bottom: 0; }
-  .role-card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--line);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 10px;
-  }
-  .role-card h3 {
-    margin: 0 0 6px 0;
-    font-size: 1.05rem;
-  }
-  .role-card p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
-  .role-mafia { border-left-color: var(--accent); }
-  .role-mafia h3 { color: var(--accent); }
-  .role-doctor { border-left-color: var(--green); }
-  .role-doctor h3 { color: var(--green); }
-  .role-sheriff { border-left-color: var(--blue); }
-  .role-sheriff h3 { color: var(--blue); }
-  .role-bodyguard { border-left-color: var(--bodyguard); }
-  .role-bodyguard h3 { color: var(--bodyguard); }
-  .role-necromancer { border-left-color: var(--necromancer); }
-  .role-necromancer h3 { color: var(--necromancer); }
-  .role-civilian { border-left-color: var(--muted); }
-  .role-civilian h3 { color: var(--muted); }
-  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
-  .steps li {
-    counter-increment: step;
-    position: relative;
-    padding-left: 38px;
-    margin-bottom: 16px;
-    font-size: 0.92rem;
-    line-height: 1.5;
-  }
-  .steps li::before {
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--panel2);
-    border: 1px solid var(--accent2);
-    color: var(--accent2);
-    font-weight: 700;
-    font-size: 0.85rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .steps li strong { color: var(--text); }
-  .win-box {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  .win-box .icon { font-size: 1.4rem; }
-  .win-box .txt { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
-  .win-box .txt strong { color: var(--text); }
-  .tip { font-size: 0.82rem; color: var(--muted); font-style: italic; margin-top: 10px; }
+  .wrap { max-width: 660px; margin: 0 auto; }
+  a.back { display: inline-flex; align-items: center; min-height: 44px; color: var(--mute); text-decoration: none; font-size: 15px; }
+  a.back:hover { color: var(--gold); }
+
+  /* moonlit header */
+  .hero { position: relative; height: 230px; border-radius: 18px; overflow: hidden; margin: 4px 0 18px; border: 1px solid var(--line); }
+  .sky { position: absolute; inset: 0; background: linear-gradient(#0a0d1f, #1a1530 60%, #2a1c2c); }
+  .moon { position: absolute; width: 46px; height: 46px; border-radius: 50%; right: 8%; top: 12%; background: radial-gradient(circle at 38% 36%, #fffbe8, #e8e2c4 60%, #c9c09b); box-shadow: 0 0 34px rgba(255,248,220,.35); }
+  .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; }
+  .town { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 40%; }
+  .hero h1 { position: absolute; left: 0; right: 0; top: 18%; margin: 0; text-align: center; font: 400 clamp(34px, 9vw, 48px)/1 Limelight, Georgia, serif; letter-spacing: .06em; color: var(--gold); text-shadow: 0 4px 16px rgba(0,0,0,.7); }
+  .hero h1 small { display: block; font: 700 13px "Josefin Sans", sans-serif; letter-spacing: .18em; color: #d8cdbd; margin-top: 10px; text-transform: uppercase; }
+  .lede { font-size: 17px; color: #d8cdbd; margin: 0 0 8px; }
+
+  h2 { font: 400 24px/1.2 Limelight, Georgia, serif; color: var(--gold); margin: 38px 0 12px; letter-spacing: .02em; }
+  h2 .rule { display: block; height: 2px; width: 60px; background: var(--gold); margin-top: 8px; opacity: .6; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .card p { margin: 0 0 8px; } .card p:last-child { margin-bottom: 0; }
+  .muted { color: var(--mute); }
+  .tip { font-size: 14px; color: var(--mute); font-style: italic; margin: 10px 0 0; }
+
+  /* the round */
+  .rib { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin-bottom: 12px; }
+  .rib div { text-align: center; padding: 8px 2px 6px; border-radius: 12px; border: 1px solid var(--gold); background: var(--panel2); font: 700 12px "Josefin Sans", sans-serif; color: var(--ink); }
+  .rib svg { display: block; margin: 0 auto 3px; color: var(--gold); }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 40px; margin-bottom: 14px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font: 400 15px Limelight, Georgia, serif; display: flex; align-items: center; justify-content: center; }
+  .steps li b { color: var(--ink); }
+
+  /* candles */
+  .candles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .cand { text-align: center; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; }
+  .cand svg { margin: 0 auto 6px; display: block; height: 52px; width: auto; }
+  .cand b { display: block; font: 400 16px Limelight, Georgia, serif; color: var(--ink); }
+  .cand span { font-size: 13.5px; color: var(--mute); }
+
+  /* wins */
+  .win { display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 12px; align-items: center; }
+  .win + .win { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .win .ic { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .win b { color: var(--ink); }
+
+  /* roles as name cards */
+  .roles { display: grid; gap: 10px; }
+  .role { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 12px; background: var(--cream); color: var(--brown); border-radius: 8px; padding: 14px; outline: 1.5px solid var(--gold); outline-offset: -6px; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  .role .ic { display: flex; align-items: flex-start; justify-content: center; padding-top: 2px; }
+  .role .ic svg { height: 44px; width: auto; max-width: 52px; }
+  .role h3 { margin: 0 0 4px; font: 400 22px/1.1 Limelight, Georgia, serif; }
+  .role p { margin: 0; font-size: 15px; color: #4a3c34; }
+  .role .when { display: inline-block; font: 700 10.5px "Josefin Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #7a6a5a; margin-bottom: 4px; }
+  .r-mafia h3 { color: #b4222b; } .r-doctor h3 { color: #c23c3c; } .r-sheriff h3 { color: #2a3a6a; }
+  .r-bodyguard h3 { color: #8a6a1c; } .r-necromancer h3 { color: #4a4fa8; } .r-civilian h3 { color: #6b4a2a; } .r-lovers h3 { color: #b4304a; }
+
+  /* hold-to-look demo */
+  .demo { display: grid; grid-template-columns: minmax(0, 220px) minmax(0,1fr); gap: 16px; align-items: center; }
+  @media (max-width: 520px) { .demo { grid-template-columns: minmax(0,1fr); } }
+  .peek { perspective: 900px; }
+  .peek .flip { display: grid; transition: transform .38s cubic-bezier(.4,0,.2,1); transform-style: preserve-3d; }
+  .peek.open .flip { transform: rotateY(180deg); }
+  .peek .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; min-height: 190px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .peek .back { background: repeating-linear-gradient(45deg, #2a1c2c 0 9px, #221626 9px 18px); outline: 2px solid var(--gold); outline-offset: -7px; color: var(--gold); font: 400 20px Limelight, Georgia, serif; }
+  .peek .front { transform: rotateY(180deg); background: var(--cream); color: var(--brown); outline: 2px solid var(--gold); outline-offset: -7px; }
+  .peek .front b { font: 400 26px Limelight, Georgia, serif; color: #b4222b; margin-top: 6px; }
+  .hold { width: 100%; min-height: 46px; margin-top: 10px; border-radius: 10px; border: 1.5px solid var(--gold); background: transparent; color: var(--ink); font: 700 15px "Josefin Sans", sans-serif; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .hold.down { background: rgba(201,165,74,.18); }
+  .hold:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* narrator */
+  .now { border: 2px solid var(--gold); background: linear-gradient(#241d25, #1b161c); border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+  .now .k { font: 700 11px "Josefin Sans", sans-serif; letter-spacing: .16em; color: var(--gold); }
+  .now h4 { margin: 2px 0 6px; font: 400 19px Limelight, Georgia, serif; }
+  .say { background: var(--cream); color: #2b2116; border-radius: 10px; padding: 8px 12px; border-left: 4px solid var(--gold); font: italic 15px/1.45 Georgia, serif; margin: 6px 0; }
+  .say small { display: block; font: 700 10px "Josefin Sans", sans-serif; letter-spacing: .16em; color: #7a6a5a; font-style: normal; }
+  .secret { background: #2a1c2c; border: 1px dashed #6a4a6a; border-radius: 10px; padding: 8px 12px; font-size: 14.5px; margin: 6px 0; }
+  .secret small { color: #c9a0c9; font-weight: 700; letter-spacing: .1em; }
+  ul.list { margin: 6px 0 0; padding-left: 20px; } ul.list li { margin-bottom: 6px; }
+  .sign-off { text-align: center; font: 400 22px Limelight, Georgia, serif; color: var(--gold); margin: 40px 0 0; }
+  @media (prefers-reduced-motion: reduce) { .peek .flip { transition: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <a class="back" href="javascript:window.close()">← Close this tab</a>
-  <h1>🔪 How to Play Mafia</h1>
-  <p class="sub">A village has a monster problem. Every night, a few people among you secretly try to pick everyone else off. Every day, everyone argues about who it might be — and votes someone out. Find the Mafia before they find you.</p>
 
-  <h2>The shape of a round</h2>
+  <div class="hero" id="hero">
+    <div class="sky"></div><div class="moon"></div>
+    <h1>MAFIA<small>How to play</small></h1>
+  </div>
+  <p class="lede">A town has a monster problem. Every night, a few people among you secretly try to pick everyone else off. Every day, everyone argues about who it might be, and votes someone out. Find the Mafia before they find you.</p>
+
+  <h2>The shape of a round<span class="rule"></span></h2>
+  <div class="rib">
+    <div><svg viewBox="0 0 24 24" width="22"><path d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z" fill="currentColor"/></svg>Night</div>
+    <div><svg viewBox="0 0 24 24" width="22"><circle cx="12" cy="16" r="6" fill="currentColor"/><rect x="2" y="17" width="20" height="5" fill="#241d25"/><path d="M12 2v4M4 8l2 2M20 8l-2 2" stroke="currentColor" stroke-width="2"/></svg>Morning</div>
+    <div><svg viewBox="0 0 24 24" width="22"><path d="M3 4h13v9H8l-4 4v-4H3z M18 8h3v9h-1v3l-3-3h-6v-2" fill="currentColor"/></svg>Discuss</div>
+    <div><svg viewBox="0 0 24 24" width="22"><rect x="3" y="11" width="18" height="10" rx="2" fill="currentColor"/><rect x="8" y="3" width="8" height="10" fill="currentColor" opacity=".7"/></svg>Vote</div>
+  </div>
   <div class="card">
     <ol class="steps">
-      <li><strong>Night falls.</strong> Everyone closes their eyes (metaphorically — just don't peek at each other's screens). Anyone with a night power quietly makes their choice.</li>
-      <li><strong>Morning comes.</strong> The narrator reveals what happened overnight — who's missing, and why.</li>
-      <li><strong>The village argues.</strong> Everyone discusses out loud who they suspect. This is the whole game, honestly — the app just keeps score.</li>
-      <li><strong>The village votes.</strong> Whoever gets the most votes is eliminated. Their role may or may not get revealed, narrator's call.</li>
-      <li><strong>Repeat</strong> until one side can't win anymore.</li>
+      <li><b>Night falls.</b> The sky darkens on every phone and the moon rises. Anyone with a night power quietly makes their choice. Keep your eyes on your own screen.</li>
+      <li><b>Morning comes.</b> Every phone plays what happened overnight: a candle going out, a last-second save, a Bodyguard stepping in. The narrator tells the story.</li>
+      <li><b>The town argues.</b> Everyone discusses out loud who they suspect. Honestly, this is the whole game. The app just keeps score.</li>
+      <li><b>The town votes.</b> Everyone picks someone on their phone. Most votes is out; a tie means nobody leaves. Their role may or may not be revealed, narrator's call.</li>
+      <li><b>Repeat</b> until one side can't win any more.</li>
     </ol>
-    <p class="tip">Dead players don't leave the game entirely — some roles work from beyond the grave. Stick around.</p>
+    <p class="tip">Dead players don't leave entirely. Some roles still work from beyond the grave, so stick around.</p>
   </div>
 
-  <h2>How anyone actually wins</h2>
+  <h2>Every candle is a life<span class="rule"></span></h2>
+  <p class="muted" style="margin-top:-4px">Each player has a candle, lit the moment they join. Watch the candles: they tell the story.</p>
+  <div class="candles" id="candles"></div>
+
+  <h2>How anyone actually wins<span class="rule"></span></h2>
   <div class="card">
-    <div class="win-box">
-      <span class="icon">🏆</span>
-      <span class="txt"><strong>Town wins</strong> the moment every last Mafia member is gone — voted out or otherwise.</span>
-    </div>
-    <div class="win-box">
-      <span class="icon">🔪</span>
-      <span class="txt"><strong>Mafia wins</strong> the instant their numbers catch up to (or overtake) everyone else still standing. They don't need to wipe the village out — just outnumber it.</span>
-    </div>
-    <div class="win-box">
-      <span class="icon">💔</span>
-      <span class="txt"><strong>The Lovers win too</strong> — quietly, on the side — if both of them are still alive when the game ends, no matter which of the above happens. Doesn't matter if they're on opposite teams.</span>
-    </div>
+    <div class="win"><div class="ic" style="background:#f3d9a7"><svg viewBox="0 0 40 40" width="34"><circle cx="20" cy="26" r="11" fill="#ffb84d"/><rect x="2" y="27" width="36" height="13" fill="#f3d9a7"/><path d="M20 4v6M7 12l4 4M33 12l-4 4" stroke="#c98d2a" stroke-width="3"/></svg></div>
+      <div><b>The town wins</b> the moment every last Mafia member is gone, voted out or otherwise. The sun rises over the town.</div></div>
+    <div class="win"><div class="ic" style="background:#4a0d12"><svg viewBox="0 0 80 40" width="42"><path d="M10 30 H70 L62 24 H18 Z" fill="#efe6d6"/><path d="M22 24 C 24 6 56 6 58 24 Z" fill="#efe6d6"/><rect x="22" y="20" width="36" height="4" fill="#a3242a"/></svg></div>
+      <div><b>The Mafia win</b> the instant their numbers catch up to (or overtake) everyone else still standing. They don't need to wipe the town out, just outnumber it.</div></div>
+    <div class="win"><div class="ic" style="background:#efe6d6" id="loversIc"></div>
+      <div><b>The Lovers win too</b>, quietly, on the side, if both of them are still alive when the game ends, whichever side wins. It doesn't matter if they're on opposite teams.</div></div>
   </div>
 
-  <h2>The roles</h2>
+  <h2>The roles<span class="rule"></span></h2>
+  <div class="roles" id="roles"></div>
 
-  <div class="role-card role-mafia">
-    <h3>🔪 Mafia</h3>
-    <p>Each night, the Mafia team secretly agrees on one player to eliminate — everyone on the team has to unanimously agree before it's final. By day, act normal. That's the whole job.</p>
-  </div>
-
-  <div class="role-card role-doctor">
-    <h3>💉 Doctor</h3>
-    <p>Each night, pick someone to protect — yourself included. If the Mafia targets that exact person, nothing happens — nobody dies, and the narrator will publicly announce that your save worked, so you'll find out.</p>
-  </div>
-
-  <div class="role-card role-sheriff">
-    <h3>🔎 Sheriff</h3>
-    <p>Each night, investigate one player (not yourself). You'll immediately learn if they're Mafia or not. Use that knowledge carefully — announcing it outright just makes you the next target.</p>
-  </div>
-
-  <div class="role-card role-bodyguard">
-    <h3>🛡️ Bodyguard</h3>
-    <p>On the very first night only, choose one player (not yourself) to protect for the <em>entire rest of the game</em> — no take-backs. If the Mafia ever targets your person, you take the hit instead and die in their place — unless the Doctor happens to save them that same night, in which case nobody dies at all and you both live to see another night. Choose wisely; you won't get to change your mind.</p>
-  </div>
-
-  <div class="role-card role-necromancer">
-    <h3>👻 Necromancer</h3>
-    <p>Once per game, on any night you choose, ask one dead player a single yes-or-no question. They can answer honestly — or lie through their teeth. You'll never really know which. Use it wisely; you only get the one shot.</p>
-  </div>
-
-  <div class="role-card role-civilian">
-    <h3>🧑‍🌾 Civilian</h3>
-    <p>No powers, no secrets — just your voice and your judgment. Pay attention, ask good questions, and vote carefully. Most games are won or lost by civilians reading the room correctly.</p>
-  </div>
-
-  <h2>Game modes</h2>
+  <h2>Your phone keeps your secrets<span class="rule"></span></h2>
   <div class="card">
-    <p><strong style="color:var(--cupid)">💘 Lovers Mode</strong> — this isn't a role, and nobody plays it. If your narrator turns it on, the moment the game begins, the game itself secretly and randomly links two players together as Lovers — before anyone even learns their own role. If you're one of them, you'll find out privately, along with who your other half is.</p>
-    <p>Neither of you learns anything about the other's actual role — just that you're now linked. If one of you dies, for any reason at all, the other dies too, of heartbreak. But if you're both still alive when the game ends, the two of you quietly win together — on top of, or even instead of, whichever main side wins.</p>
+    <div class="demo">
+      <div>
+        <div class="peek" id="demoPeek"><div class="flip">
+          <div class="face back">Your role<span style="font:600 12px 'Josefin Sans',sans-serif;color:var(--mute);margin-top:6px">Hold the button below</span></div>
+          <div class="face front"><svg viewBox="0 0 80 40" width="70"><path d="M10 30 H70 L62 24 H18 Z" fill="#2a1c1e"/><path d="M22 24 C 24 6 56 6 58 24 Z" fill="#2a1c1e"/><rect x="22" y="20" width="36" height="4" fill="#a3242a"/></svg><span style="font-size:12px;color:#6b5a4c;margin-top:6px">Your role is</span><b>MAFIA</b></div>
+        </div></div>
+        <button class="hold" id="demoHold">Hold to look</button>
+      </div>
+      <div>
+        <p style="margin-top:0">Anything secret, like your role, your Lover, the Sheriff's report or the Necromancer's answer, only shows <b>while your thumb is on the button</b>. Let go and it hides again, so nobody glancing over your shoulder sees a thing.</p>
+        <p class="muted" style="margin:0">Try it. And at night, everyone's phone shows the same moonlit town, so a peek across the table gives nothing away.</p>
+      </div>
+    </div>
   </div>
 
-  <p class="tip" style="margin-top:24px; text-align:center;">Good luck. Trust no one. Probably.</p>
+  <h2>Suspense mode<span class="rule"></span></h2>
+  <div class="card">
+    <p>For narrators who like to tell a story. The game log is hidden from players, and when something happens, every phone simply says <b>“Morning · listen to the narrator…”</b>, even the phone of whoever just died.</p>
+    <p>The narrator tells the tale their way, then taps <b>Play it on every phone</b>, and the animation lands as the big reveal. The narrator can also switch animations off entirely in the lobby.</p>
+  </div>
 
+  <h2>Being the narrator<span class="rule"></span></h2>
+  <div class="card">
+    <p>The narrator runs the game but doesn't play, and sees everything. Never played Mafia before? The narrator's screen walks you through it.</p>
+    <div class="now"><div class="k">NOW</div><h4>Tell the story, then play the reveal</h4>
+      <div class="secret"><small>ONLY YOU CAN SEE THIS · </small>The Mafia went for Priya. Priya (Doctor) protected themselves, so nobody died.</div>
+      <div class="say"><small>READ ALOUD</small>“A shadow crept to Priya's door last night. A knife was raised… but someone got there first.”</div>
+    </div>
+    <ul class="list">
+      <li><b>The gold “Now” card</b> at the top always says what's happening, gives you a line to read aloud, and has the one button to press. If it's not time yet, it tells you exactly who you're waiting on.</li>
+      <li><b>The ribbon</b> under the header shows where you are: Night, Morning, Discuss, Vote.</li>
+      <li><b>Tonight's choices</b> are written in plain words, like “Mafia · Tom: agreed to kill Priya”, with a Done or Choosing badge for each.</li>
+      <li><b>“Only you can see this”</b> boxes tell you what really happened. The cream box is what to say, written so it doesn't give secrets away. Watch for the red “Careful” notes.</li>
+      <li><b>The town</b> shows every player's candle and role. A heart marks the secret Lovers, a shield marks the Bodyguard's person. Tap a dead player twice to reveal their role to everyone.</li>
+    </ul>
+  </div>
+
+  <p class="sign-off">Good luck. Trust no one. Probably.</p>
 </div>
+
+<script>
+{
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const A = (el, kf, o) => el && !reduce ? el.animate(kf, Object.assign({ fill: "both" }, o)) : null;
+
+  // moonlit town
+  const hero = document.getElementById("hero");
+  let town = `<svg class="town" viewBox="0 0 290 200" preserveAspectRatio="none">`;
+  [[0,90,40],[38,60,34],[70,110,46],[114,74,30],[142,130,40],[180,80,36],[214,104,42],[254,70,36]].forEach(([x,h,w],i) => {
+    town += `<rect x="${x}" y="${200-h}" width="${w}" height="${h}" fill="#0b0a12"/>`;
+    for (let yy = 200-h+12; yy < 190; yy += 18) for (let xx = x+7; xx < x+w-8; xx += 12)
+      town += `<rect class="win" x="${xx}" y="${yy}" width="5" height="8" fill="${(xx*7+yy*3+i)%5<2 ? "#f2c66d" : "#1d1a26"}"/>`;
+  });
+  hero.insertAdjacentHTML("beforeend", Array.from({ length: 22 }, (_, i) => `<i class="star" style="left:${(i*37)%96+2}%;top:${(i*53)%44+3}%;opacity:${.3+(i%5)/7}"></i>`).join("") + town + "</svg>");
+  hero.querySelectorAll(".win").forEach((w, i) => { if (w.getAttribute("fill") === "#f2c66d") A(w, [{ opacity: 1 }, { opacity: .35 }], { duration: 1400 + (i * 97) % 1600, iterations: Infinity, direction: "alternate", delay: (i * 131) % 2000 }); });
+
+  // candles
+  const candle = (flame, lit = true, extra = "") => `<svg viewBox="0 0 40 70" style="overflow:visible"><rect x="12" y="30" width="16" height="40" fill="${lit ? "#fffaf0" : "#8a8280"}" stroke="#c9b78f"/><rect x="19" y="24" width="2" height="7" fill="#3a2a20"/>${lit ? `<path class="fl" d="M20 4 C 27 16 27 24 20 28 C 13 24 13 16 20 4 Z" fill="${flame}" style="transform-origin:20px 28px"/>` : `<circle class="smk" cx="22" cy="14" r="5" fill="#bdb6c4" opacity=".5"/>`}${extra}</svg>`;
+  const two = `<svg viewBox="0 0 90 70" style="overflow:visible"><rect x="12" y="30" width="16" height="40" fill="#fffaf0" stroke="#c9b78f"/><path class="fl" d="M20 4 C 27 16 27 24 20 28 C 13 24 13 16 20 4 Z" fill="#f2b84b" style="transform-origin:20px 28px"/><rect x="62" y="30" width="16" height="40" fill="#fffaf0" stroke="#c9b78f"/><path class="fl" d="M70 4 C 77 16 77 24 70 28 C 63 24 63 16 70 4 Z" fill="#f2b84b" style="transform-origin:70px 28px"/><path d="M45 48 C 38 43 34 39 34 35 C 34 32 36 30 39 30 C 41 30 43 31 45 33 C 47 31 49 30 51 30 C 54 30 56 32 56 35 C 56 39 52 43 45 48 Z" fill="#d23a4a"/></svg>`;
+  document.getElementById("candles").innerHTML = [
+    [candle("#f2b84b"), "Alive", "Your candle burns as long as you do."],
+    [candle("", false), "Gone out", "The Mafia struck, or the town voted you out."],
+    [candle("#bff5d4"), "Relit green", "The Doctor got there in time. Nobody died."],
+    [two, "One wick", "The secret Lovers. When one goes out, so does the other."],
+    [candle("#7f95ff"), "Burning blue", "Someone spoke with the dead last night."]
+  ].map(([svg, t, d]) => `<div class="cand">${svg}<b>${t}</b><span>${d}</span></div>`).join("");
+  document.querySelectorAll("#candles .fl").forEach((f, i) => A(f, [{ transform: "scaleY(1)" }, { transform: "scaleY(1.18) skewX(3deg)" }], { duration: 420 + i * 70, iterations: Infinity, direction: "alternate", easing: "ease-in-out", fill: "none" }));
+  document.getElementById("loversIc").innerHTML = two.replace('viewBox="0 0 90 70"', 'viewBox="0 0 90 70" width="44"');
+
+  // roles
+  const ICON = {
+    mafia: `<svg viewBox="0 0 80 40"><path d="M10 30 H70 L62 24 H18 Z" fill="#2a1c1e"/><path d="M22 24 C 24 6 56 6 58 24 Z" fill="#2a1c1e"/><rect x="22" y="20" width="36" height="4" fill="#a3242a"/></svg>`,
+    doctor: `<svg viewBox="0 0 30 30"><path d="M11 2h8v9h9v8h-9v9h-8v-9H2v-8h9z" fill="#e05a5a"/></svg>`,
+    sheriff: `<svg viewBox="0 0 60 60"><circle cx="24" cy="24" r="16" fill="none" stroke="#2a3a6a" stroke-width="6"/><path d="M36 36 L54 54" stroke="#2a3a6a" stroke-width="8" stroke-linecap="round"/></svg>`,
+    bodyguard: `<svg viewBox="0 0 60 70"><path d="M30 2 L56 12 V34 C56 52 44 62 30 68 C16 62 4 52 4 34 V12 Z" fill="#c9a54a" stroke="#6b5420" stroke-width="3"/></svg>`,
+    necromancer: `<svg viewBox="0 0 40 70"><rect x="12" y="30" width="16" height="40" fill="#cfc6e8"/><path d="M20 4 C 27 16 27 24 20 28 C 13 24 13 16 20 4 Z" fill="#7f95ff"/></svg>`,
+    civilian: `<svg viewBox="0 0 60 56"><path d="M6 26 L30 6 L54 26 V52 H6 Z" fill="#8a6a4a"/><rect x="24" y="34" width="12" height="18" fill="#3a2418"/><rect x="12" y="30" width="8" height="8" fill="#f2c66d"/></svg>`,
+    lovers: two
+  };
+  const ROLES = [
+    ["mafia", "Mafia", "Every night", "Each night, the Mafia secretly agree on one player to eliminate, and everyone on the team has to agree before it's final. Your phone shows the contract being stamped. By day, act normal. That's the whole job."],
+    ["doctor", "Doctor", "Every night", "Pick someone to protect, yourself included. If the Mafia go for that exact person, their candle goes out… and then relights green. Nobody dies, and nobody learns who you are, even if you saved yourself."],
+    ["sheriff", "Sheriff", "Every night", "Investigate one player (not yourself). A magnifying glass searches their file overnight, and at dawn your report waits behind a hold button: Mafia or not. Announcing it outright just makes you the next target."],
+    ["bodyguard", "Bodyguard", "Night 1 only", "On the very first night, choose one player (not yourself) to protect for the rest of the game. No take-backs. If the Mafia ever come for them, you take the hit and die in their place, unless the Doctor saves them that same night, in which case you both live."],
+    ["necromancer", "Necromancer", "Once per game", "On any night you choose, ask one dead player a single yes-or-no question. They can answer honestly, or lie through their teeth. Everyone sees a candle burn blue the next morning, but only you see the answer."],
+    ["civilian", "Civilian", "Every day", "No powers, no secrets: just your voice and your judgment. Pay attention, ask good questions, and vote carefully. Most games are won or lost by Civilians reading the room."],
+    ["lovers", "The Lovers", "Not a role", "If the narrator turns on Lovers, the game secretly links two random players before anyone sees their role. You'll learn who your other half is, but not their role. Two candles, one wick: if one of you dies, the other dies of heartbreak. If you're both alive at the end, you win together, on top of whichever side wins."]
+  ];
+  document.getElementById("roles").innerHTML = ROLES.map(([k, n, w, d]) => `<div class="role r-${k}"><div class="ic">${ICON[k]}</div><div><span class="when">${w}</span><h3>${n}</h3><p>${d}</p></div></div>`).join("");
+
+  // hold-to-look demo
+  const peek = document.getElementById("demoPeek"), btn = document.getElementById("demoHold");
+  const open = e => { if (e) e.preventDefault(); peek.classList.add("open"); btn.classList.add("down"); };
+  const close = () => { peek.classList.remove("open"); btn.classList.remove("down"); };
+  btn.addEventListener("pointerdown", open);
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => btn.addEventListener(ev, close));
+  btn.addEventListener("contextmenu", e => e.preventDefault());
+  btn.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") open(e); });
+  btn.addEventListener("keyup", close);
+}
+</script>
 </body>
 </html>
