@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mafia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@400;600;700&display=swap">
 <style>
   :root {
     --bg: #14161a;
@@ -155,84 +158,236 @@
     justify-content: center;
     text-decoration: none;
   }
+
+  /* ================= NOIR LOOK ================= */
+  :root {
+    --bg: #120f14; --panel: #1b161c; --panel2: #241d25; --line: #3a3138;
+    --accent: #a3242a; --accent2: #c9a54a; --text: #efe6d6; --muted: #a99f95;
+    --green: #3f8f5e; --blue: #4f7fb5;
+  }
+  html { background: #120f14; }
+  body {
+    font-family: "Josefin Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(ellipse at 50% -10%, #2a1c2c, #120f14 60%) fixed, #120f14;
+    padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 32px max(18px, env(safe-area-inset-left));
+  }
+  #appWrap { max-width: 560px; margin: 0 auto; }
+  h1 { font: 400 30px/1.05 Limelight, Georgia, serif; letter-spacing: .06em; color: var(--accent2); }
+  h2 { font: 400 19px/1.2 Limelight, Georgia, serif; color: var(--accent2); letter-spacing: .02em; }
+  .card { border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  button { font-family: inherit; font-weight: 700; letter-spacing: .02em; border-radius: 10px; min-height: 44px; }
+  button.gold { background: linear-gradient(#d6b45a, #b8933a); color: #1a1206; }
+  .roomcode { font-family: Limelight, Georgia, serif; font-weight: 400; letter-spacing: 10px; }
+  .role-name { font: 400 34px/1.1 Limelight, Georgia, serif; }
+  .role-name.mafia { color: #e0434b; } .role-name.doctor { color: #e05a5a; } .role-name.sheriff { color: #7ea6e0; }
+  .role-name.bodyguard { color: #c9a54a; } .role-name.necromancer { color: #9fb0ff; } .role-name.civilian { color: #d8cdbd; }
+  .status-pill { font-weight: 700; letter-spacing: .04em; }
+  .help-fab { font: 400 17px Limelight, Georgia, serif; color: var(--accent2); }
+
+  /* scene art (private panels + public overlay) */
+  .art { position: relative; height: 240px; border-radius: 16px; overflow: hidden; margin: 0 0 14px; border: 1px solid var(--line); background: #0d0b10; }
+  .sky { position: absolute; inset: 0; }
+  .sky.night { background: linear-gradient(#0a0d1f, #1a1530 60%, #2a1c2c); }
+  .sky.dawn { background: linear-gradient(#3b3a55, #8c6f7a 55%, #d9a88a); }
+  .sky.day { background: linear-gradient(#f3d9a7, #e8b78a 60%, #c98d6f); }
+  .sky.red { background: linear-gradient(#1a0608, #4a0d12 60%, #7a141b); }
+  .sky.ghost { background: linear-gradient(#141626, #262a3e); }
+  .town { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; }
+  .art .town { height: 30%; }
+  .moon { position: absolute; width: 56px; height: 56px; border-radius: 50%; left: 70%; top: 24%; background: radial-gradient(circle at 38% 36%, #fffbe8, #e8e2c4 60%, #c9c09b); box-shadow: 0 0 40px rgba(255,248,220,.35); }
+  .art .moon { width: 40px; height: 40px; top: 12%; left: 78%; }
+  .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; }
+  .cap { position: absolute; left: 12px; right: 12px; text-align: center; z-index: 8; padding: 10px 12px; border-radius: 12px; background: rgba(15,10,18,.48); }
+  .cap .t { font: 400 24px/1.15 Limelight, Georgia, serif; color: #efe6d6; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .cap .s { font-size: 15px; color: #e2d8c8; margin-top: 6px; }
+  .cap.light { background: rgba(255,248,235,.6); } .cap.light .t { color: #3a2318; text-shadow: none; } .cap.light .s { color: #5a4030; }
+  .cap.top { top: 8%; } .cap.mid { top: 56%; } .cap.low { bottom: 9%; }
+  .art .cap { padding: 6px 10px; } .art .cap .t { font-size: 17px; } .art .cap .s { font-size: 13px; margin-top: 3px; }
+  .art .cap.low { bottom: 8px; } .art .cap.top { top: 8px; }
+  .tagc { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); z-index: 4; }
+  .ntag { width: 160px; padding: 14px 10px 12px; background: #efe6d6; color: #221a1c; border-radius: 6px; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,.5); position: relative; outline: 1.5px solid #c9a54a; outline-offset: -6px; }
+  .ntag .n { font: 400 24px/1.1 Limelight, Georgia, serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ntag .r { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #7a6a5a; margin-top: 4px; }
+  .ntag.small { width: 118px; padding: 10px 6px; } .ntag.small .n { font-size: 18px; }
+  .stamp { position: absolute; left: 50%; top: 40%; z-index: 7; font: 400 26px Limelight, Georgia, serif; padding: 4px 12px; border: 4px solid currentColor; border-radius: 6px; transform: translate(-50%,-50%) rotate(-12deg); white-space: nowrap; }
+  .dots::after { content: ""; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  svg { display: block; }
+
+  /* public animation overlay */
+  #fx { position: fixed; inset: 0; z-index: 3000; display: none; background: #07060a; opacity: 0; transition: opacity .45s; cursor: pointer; }
+  #fx.on { display: block; } #fx.show { opacity: 1; }
+  #fxStage { position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 520px); transform: translateX(-50%); overflow: hidden; color: #efe6d6; }
+  #fx .skip { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; font-size: 12px; color: rgba(255,255,255,.55); z-index: 20; }
+
+  /* hold-to-look cards */
+  .peek { perspective: 900px; margin: 0 0 12px; }
+  .peek .flip { display: grid; transition: transform .38s cubic-bezier(.4,0,.2,1); transform-style: preserve-3d; }
+  .peek.open .flip { transform: rotateY(180deg); }
+  .peek .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; min-height: 280px; padding: 22px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .peek .back { background: repeating-linear-gradient(45deg, #2a1c2c 0 9px, #221626 9px 18px); outline: 2px solid var(--accent2); outline-offset: -8px; color: var(--accent2); font: 400 22px Limelight, Georgia, serif; }
+  .peek .back small { display: block; font: 600 13px "Josefin Sans", sans-serif; color: var(--muted); margin-top: 8px; letter-spacing: .04em; }
+  .peek .front { transform: rotateY(180deg); background: #efe6d6; color: #221a1c; outline: 2px solid var(--accent2); outline-offset: -8px; }
+  .peek .front .role-desc { color: #5a4a40; }
+  .peek .front .small { color: #6b5a4c; }
+  .hold { background: transparent; border: 1.5px solid var(--accent2); color: var(--text); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .hold.down { background: rgba(201,165,74,.18); }
+  .icon-role { width: 64px; height: 64px; margin-bottom: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dots::after { animation: none; content: "..."; }
+    .peek .flip { transition: none; }
+  }
+
+  /* ================= START SCREEN + LOBBY ================= */
+  body.bare #appWrap > h1, body.bare #topSub { display: none; }
+  .hero { position: relative; height: 240px; border-radius: 18px; overflow: hidden; margin: 0 0 14px; border: 1px solid var(--line); }
+  .hero .title { position: absolute; left: 0; right: 0; top: 20%; text-align: center; z-index: 3; font: 400 50px/1 Limelight, Georgia, serif; letter-spacing: .08em; color: var(--accent2); text-shadow: 0 4px 16px rgba(0,0,0,.7); }
+  .hero .title small { display: block; font: 700 13px "Josefin Sans", sans-serif; letter-spacing: .16em; color: #d8cdbd; margin-top: 10px; text-transform: uppercase; }
+  .hero .moon, .lhdr .moon, .nhdr .moon { width: 44px; height: 44px; left: auto; right: 7%; top: 10%; }
+  .lhdr { position: relative; height: 150px; border-radius: 18px; overflow: hidden; margin: 0 0 8px; border: 1px solid var(--line); }
+  .sign { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); text-align: center; z-index: 3; }
+  .sign .chains { display: flex; justify-content: space-between; width: 120px; margin: 0 auto; height: 14px; }
+  .sign .chains i { width: 2px; height: 14px; background: #8a7238; }
+  .sign .plate { background: linear-gradient(#2a2016, #1a130d); border: 2px solid var(--accent2); border-radius: 6px; padding: 6px 18px 8px; box-shadow: 0 6px 16px rgba(0,0,0,.6); }
+  .sign .plate small { display: block; font: 700 10px "Josefin Sans", sans-serif; letter-spacing: .2em; color: var(--muted); }
+  .sign .plate b { display: block; font: 400 32px/1 Limelight, Georgia, serif; letter-spacing: .24em; padding-left: .24em; color: var(--accent2); }
+  .hint { font-size: 13px; color: var(--muted); text-align: center; margin: 0 0 12px; }
+  .card h2 .cnt { float: right; font: 700 12px "Josefin Sans", sans-serif; color: var(--muted); margin-top: 4px; }
+  .guests { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .g { display: flex; align-items: center; gap: 8px; background: #efe6d6; color: #221a1c; border-radius: 6px; padding: 6px 8px 6px 4px; outline: 1.5px solid var(--accent2); outline-offset: -4px; box-shadow: 0 4px 10px rgba(0,0,0,.35); min-width: 0; }
+  .g svg { flex: none; }
+  .g .n { font: 400 17px/1.1 Limelight, Georgia, serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .g.me .n::after { content: " · you"; font: 700 10px "Josefin Sans", sans-serif; color: #7a6a5a; }
+  .empty { grid-column: 1 / -1; font-size: 13px; color: var(--muted); text-align: center; padding: 10px; border: 1px dashed var(--line); border-radius: 8px; }
+  .mafiaStep { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 8px; border-radius: 10px; background: var(--panel2); }
+  .mafiaStep .hats { display: flex; gap: 4px; align-items: center; justify-content: center; min-height: 26px; flex-wrap: wrap; }
+  .step { width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; border-radius: 50%; border: 1.5px solid var(--accent2); background: transparent; color: var(--accent2); font: 700 22px "Josefin Sans", sans-serif; }
+  .step:disabled { opacity: .3; }
+  .roles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .rc { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; margin: 0; border-radius: 10px; border: 1.5px solid var(--line); background: var(--panel2); color: var(--muted); font: 700 12px "Josefin Sans", sans-serif; transition: background .3s, border-color .3s, color .3s; }
+  .rc .ic { height: 40px; display: flex; align-items: center; justify-content: center; filter: grayscale(1) brightness(.55); transition: filter .3s; }
+  .rc .st { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+  .rc.on { background: #efe6d6; border-color: var(--accent2); color: #221a1c; }
+  .rc.on .ic { filter: none; }
+  .rc:disabled { opacity: 1; cursor: default; }
+
+  /* ================= NARRATOR ================= */
+  .nhdr { position: relative; height: 104px; border-radius: 16px; overflow: hidden; margin: 0 0 10px; border: 1px solid var(--line); }
+  .nhdr .sun { position: absolute; width: 34px; height: 34px; border-radius: 50%; right: 8%; background: #ffd27a; box-shadow: 0 0 30px #ffd27a; }
+  .nhdr .ph { position: absolute; left: 10px; top: 8px; z-index: 3; background: rgba(15,10,18,.55); padding: 5px 10px 6px; border-radius: 10px; }
+  .nhdr .ph b { display: block; font: 400 24px/1 Limelight, Georgia, serif; color: #efe6d6; }
+  .nhdr .ph small { font: 700 11px "Josefin Sans", sans-serif; letter-spacing: .14em; color: #e8dcc8; text-transform: uppercase; }
+  .nhdr .room { position: absolute; right: 10px; bottom: 8px; z-index: 3; font: 400 14px Limelight, Georgia, serif; color: var(--accent2); background: rgba(20,14,18,.75); border: 1px solid var(--accent2); border-radius: 5px; padding: 1px 8px; letter-spacing: .14em; }
+  .rib { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; margin-bottom: 12px; }
+  .rib div { text-align: center; padding: 6px 2px 5px; border-radius: 10px; border: 1px solid var(--line); font: 700 11px "Josefin Sans", sans-serif; color: var(--muted); background: var(--panel); }
+  .rib svg { margin: 0 auto 2px; opacity: .5; }
+  .rib .now { border-color: var(--accent2); color: #1a1206; background: var(--accent2); }
+  .rib .now svg { opacity: 1; }
+  .rib .done { color: var(--text); }
+  .next { border: 2px solid var(--accent2); background: linear-gradient(#241d25, #1b161c); border-radius: 16px; padding: 12px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+  .next .k { font: 700 11px "Josefin Sans", sans-serif; letter-spacing: .16em; color: var(--accent2); text-transform: uppercase; }
+  .next h2 { font: 400 22px/1.15 Limelight, Georgia, serif; margin: 2px 0 6px; color: var(--text); }
+  .next p { margin: 0 0 8px; font-size: 15px; color: #d8cdbd; }
+  .next button { margin: 0; }
+  .next button + button { margin-top: 8px; }
+  .next button.ghost { background: transparent; border: 1.5px solid var(--accent2); color: var(--text); }
+  .secret { background: #2a1c2c; border: 1px dashed #6a4a6a; border-radius: 10px; padding: 8px 10px; margin: 0 0 8px; font-size: 14.5px; line-height: 1.45; }
+  .secret .k { color: #c9a0c9; }
+  .secret div + div { margin-top: 4px; }
+  .say { background: #efe6d6; color: #2b2116; border-radius: 10px; padding: 10px 12px 10px 14px; margin: 0 0 10px; font: italic 16px/1.45 Georgia, serif; border-left: 4px solid var(--accent2); }
+  .say .k { display: block; font: 700 10px "Josefin Sans", sans-serif; letter-spacing: .16em; color: #7a6a5a; font-style: normal; margin-bottom: 2px; }
+  .tip { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .tip b { color: #e07070; }
+  .why { font-size: 13px; color: var(--muted); text-align: center; margin: 8px 0 0; }
+  .why b { color: var(--text); }
+  .act { display: grid; grid-template-columns: 40px minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .act:last-child { border-bottom: 0; }
+  .act .ic { width: 40px; height: 40px; border-radius: 10px; background: #efe6d6; display: flex; align-items: center; justify-content: center; }
+  .act .t { font-size: 14.5px; line-height: 1.25; }
+  .act .t b { display: block; font-weight: 700; }
+  .act .t small { color: var(--muted); font-size: 13px; }
+  .act .t small em { color: var(--text); font-style: normal; font-weight: 700; }
+  .pill { font: 700 11px "Josefin Sans", sans-serif; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+  .pill.wait { background: var(--panel2); color: var(--muted); border: 1px solid var(--line); }
+  .pill.done { background: #21402e; color: #9fe0b6; }
+  .pill.off { color: var(--muted); border: 1px dashed var(--line); }
+  .townb { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .pc { position: relative; display: flex; align-items: center; gap: 7px; background: #efe6d6; color: #221a1c; border-radius: 6px; padding: 6px 8px 6px 4px; margin: 0; min-height: 0; width: 100%; outline: 1.5px solid var(--accent2); outline-offset: -4px; text-align: left; border: 0; font: inherit; font-weight: 400; cursor: default; }
+  .pc .nm { display: block; font: 400 16px/1.1 Limelight, Georgia, serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pc .rl { display: flex; align-items: center; gap: 3px; font: 700 10px "Josefin Sans", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #6b5a4c; margin-top: 2px; }
+  .pc .mk { position: absolute; top: -7px; right: -5px; display: flex; gap: 2px; }
+  .pc .mk i { display: flex; width: 18px; height: 18px; border-radius: 50%; background: #1b161c; align-items: center; justify-content: center; border: 1px solid var(--accent2); }
+  .pc.dead { background: #5a5250; color: #cfc6bd; outline-color: #6b6260; cursor: pointer; }
+  .pc.dead .rl { color: #cfc6bd; }
+  .pc .reveal { display: block; font: 700 10.5px "Josefin Sans", sans-serif; color: #ffd27a; margin-top: 2px; }
+  .pc.arm { outline: 2px solid #ffd27a; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .tally .row { display: grid; grid-template-columns: 76px minmax(0,1fr) 22px; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+  .tally .row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tally .bar { height: 22px; border-radius: 6px; background: var(--panel2); overflow: hidden; position: relative; }
+  .tally .bar i { position: absolute; top: 0; bottom: 0; left: 0; background: linear-gradient(90deg, #a3242a, #c9443f); border-radius: 6px; transition: width .5s; }
+  .tally .who { font-size: 12px; color: var(--muted); grid-column: 2 / 4; margin-top: -6px; }
+  details.nlog { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; }
+  details.nlog summary { font: 400 18px Limelight, Georgia, serif; color: var(--accent2); cursor: pointer; min-height: 28px; }
+  .rc .ic svg { height: 38px; width: auto; max-width: 52px; }
+  .act .ic svg { height: 28px; width: auto; max-width: 32px; }
+  .pc .rl .mi svg { height: 14px; width: auto; max-width: 18px; display: block; }
+  .folder { position: relative; width: 250px; height: 310px; transform-style: preserve-3d; }
+  .folder .inside { position: absolute; inset: 0; background: #e9dcbc; border-radius: 6px 6px 10px 10px; box-shadow: 0 20px 40px rgba(0,0,0,.6); padding: 26px 18px; color: #2b2116; font: 15px/1.55 "Courier New", monospace; }
+  .folder .inside h4 { font: 400 24px Limelight, Georgia, serif; margin: 0 0 8px; color: #2b2116; }
+  .folder .inside .st2 { display: inline-block; margin-top: 14px; color: #a3242a; border: 3px solid #a3242a; padding: 2px 10px; font: 400 18px Limelight, Georgia, serif; transform: rotate(-8deg); }
+  .folder .cover { position: absolute; inset: 0; background: linear-gradient(#d8b878, #c59f5c); border-radius: 6px 6px 10px 10px; transform-origin: 50% 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #4a3418; box-shadow: inset 0 0 0 2px rgba(0,0,0,.12); }
+  .folder .cover::before { content: ""; position: absolute; top: -16px; left: 18px; width: 90px; height: 20px; background: #d8b878; border-radius: 6px 6px 0 0; }
+  .folder .cover b { font: 400 28px Limelight, Georgia, serif; letter-spacing: .1em; }
+  .folder .cover small { font: 700 11px "Josefin Sans", sans-serif; letter-spacing: .2em; }
 </style>
 </head>
 <body>
 
 <a href="help.html" target="_blank" rel="noopener" class="help-fab" aria-label="How to play">?</a>
 
-<h1>🔪 Mafia</h1>
+<div id="appWrap">
+<h1>MAFIA</h1>
 <p class="sub" id="topSub">Play a live game of Mafia with friends.</p>
 
 <!-- LANDING -->
 <div id="screen-landing" class="screen active">
+  <div class="hero" id="heroArt"></div>
   <div class="card">
     <h2 style="margin-top:0">Your name</h2>
-    <input type="text" id="nameInput" placeholder="Enter your name" maxlength="16">
+    <input type="text" id="nameInput" placeholder="Enter your name" maxlength="16" autocomplete="off">
+    <button class="gold" onclick="createGame()">Create a game (I'm the narrator)</button>
   </div>
   <div class="card">
-    <button class="gold" onclick="createGame()">Create Game (I'm the Narrator)</button>
-  </div>
-  <div class="card">
-    <input type="text" id="joinCodeInput" placeholder="Room code" maxlength="4" style="text-transform:uppercase">
-    <button onclick="joinGame()">Join Game</button>
+    <h2 style="margin-top:0">Join a game</h2>
+    <input type="text" id="joinCodeInput" placeholder="ROOM CODE" maxlength="4" style="text-transform:uppercase;letter-spacing:.2em" autocomplete="off">
+    <button onclick="joinGame()">Join game</button>
   </div>
   <p class="small center" id="landingError"></p>
 </div>
 
 <!-- LOBBY -->
 <div id="screen-lobby" class="screen">
-  <div class="card center">
-    <p class="small">Room code — share this with your friends</p>
-    <div class="roomcode" id="lobbyCode">----</div>
+  <div class="lhdr" id="lobbyArt"></div>
+  <p class="hint" id="lobbyHint">Share the code with your friends</p>
+  <div class="card">
+    <h2 style="margin-top:0">The guests <span class="cnt"><span id="playerCount">0</span> of 15</span></h2>
+    <div class="guests" id="lobbyPlayerList"></div>
   </div>
   <div class="card">
-    <h2 style="margin-top:0">Players (<span id="playerCount">0</span>)</h2>
-    <div id="lobbyPlayerList"></div>
+    <h2 style="margin-top:0">The cast <span class="cnt" id="castHint"></span></h2>
+    <div class="mafiaStep">
+      <button class="step" id="mafiaMinus" onclick="stepMafia(-1)" aria-label="Fewer Mafia">−</button>
+      <div style="text-align:center"><div class="hats" id="mafiaHats"></div><div class="small" id="mafiaCountLabel">1 Mafia</div></div>
+      <button class="step" id="mafiaPlus" onclick="stepMafia(1)" aria-label="More Mafia">+</button>
+    </div>
+    <div class="roles" id="roleCards"></div>
+    <p class="small" style="margin:10px 0 0">Lovers isn't a role: two random players are secretly linked. If one dies, the other dies of heartbreak. If both survive to the end, they win together, whichever side wins.</p>
   </div>
   <div class="card">
-    <h2 style="margin-top:0">Special Roles</h2>
-    <label class="small">Number of Mafia</label>
-    <input type="number" id="mafiaCountInput" min="1" oninput="onMafiaCountInput()">
-    <div class="toggle-row">
-      <span>Include Doctor</span>
-      <label class="switch">
-        <input type="checkbox" id="doctorToggle" onchange="setIncludeDoctor(this.checked)">
-        <span class="slider"></span>
-      </label>
-    </div>
-    <div class="toggle-row">
-      <span>Include Sheriff</span>
-      <label class="switch">
-        <input type="checkbox" id="sheriffToggle" onchange="setIncludeSheriff(this.checked)">
-        <span class="slider"></span>
-      </label>
-    </div>
-    <div class="toggle-row">
-      <span>Include Bodyguard</span>
-      <label class="switch">
-        <input type="checkbox" id="bodyguardToggle" onchange="setIncludeBodyguard(this.checked)">
-        <span class="slider"></span>
-      </label>
-    </div>
-    <div class="toggle-row">
-      <span>Include Lovers Mode</span>
-      <label class="switch">
-        <input type="checkbox" id="loversToggle" onchange="setIncludeLovers(this.checked)">
-        <span class="slider"></span>
-      </label>
-    </div>
-    <p class="small">Not a role — the game randomly links two players as secret Lovers at the start. If one dies, the other dies of heartbreak. Both surviving to the end is a secret win for them, on top of whichever side wins.</p>
-    <div class="toggle-row">
-      <span>Include Necromancer</span>
-      <label class="switch">
-        <input type="checkbox" id="necromancerToggle" onchange="setIncludeNecromancer(this.checked)">
-        <span class="slider"></span>
-      </label>
-    </div>
-  </div>
-  <div class="card">
-    <h2 style="margin-top:0">Game Settings</h2>
+    <h2 style="margin-top:0">Settings</h2>
     <div class="toggle-row">
       <span>Suspense Mode</span>
       <label class="switch">
@@ -241,43 +396,67 @@
       </label>
     </div>
     <p class="small">Hides the game log from players — only the narrator sees what happened, to narrate it themselves.</p>
+    <div id="suspenseFxRow" style="display:none">
+      <div class="toggle-row">
+        <span>Animations in suspense mode</span>
+        <label class="switch">
+          <input type="checkbox" id="suspenseFxToggle" onchange="setSuspenseFx(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="small">On: each morning and vote animation waits on every phone until the narrator taps Play, so it lands right after the story. Off: no animations.</p>
+    </div>
   </div>
   <div id="narratorStartBox" class="card" style="display:none">
     <p class="small" id="lobbyWarning"></p>
-    <button class="gold" onclick="startGame()">Start Game</button>
+    <button class="gold" id="startBtn" onclick="startGame()">Start the game</button>
   </div>
   <div id="playerWaitBox" class="card center" style="display:none">
-    <p class="small">Waiting for the narrator to start the game...</p>
+    <p class="small" style="margin:0">Waiting for the narrator to start the game…</p>
   </div>
 </div>
 
 <!-- ROLE REVEAL -->
 <div id="screen-role" class="screen">
-  <div class="card role-box">
-    <p class="small">Your role is</p>
-    <div class="role-name" id="roleNameDisplay">-</div>
-    <p class="role-desc" id="roleDescDisplay"></p>
-  </div>
-  <button class="gold" onclick="acknowledgeRole()">Got it</button>
+  <div class="peek" id="rolePeek"><div class="flip">
+    <div class="face back">Your role<small>Hold the button to look. Let go to hide it.</small></div>
+    <div class="face front">
+      <div class="icon-role" id="roleIcon"></div>
+      <p class="small" style="margin:0">Your role is</p>
+      <div class="role-name" id="roleNameDisplay">-</div>
+      <p class="role-desc" id="roleDescDisplay"></p>
+    </div>
+  </div></div>
+  <button class="hold" data-hold="rolePeek" data-after="roleOkBtn">Hold to look at your role</button>
+  <button class="gold" id="roleOkBtn" onclick="acknowledgeRole()" disabled>Got it</button>
 </div>
 
 <!-- SHERIFF RESULT -->
 <div id="screen-sheriff-result" class="screen">
-  <div class="card role-box">
-    <p class="small">Investigation result</p>
-    <div class="role-name" id="sheriffResultText">-</div>
-  </div>
-  <button class="gold" onclick="acknowledgeSheriffResult()">Got it</button>
+  <div class="peek" id="sheriffPeek"><div class="flip">
+    <div class="face back">Your report is ready<small>Only you can read it. Hold the button, then let go to hide it.</small></div>
+    <div class="face front">
+      <div class="icon-role"><svg viewBox="0 0 60 60" width="56"><circle cx="24" cy="24" r="16" fill="none" stroke="#2a3a6a" stroke-width="6"/><path d="M36 36 L54 54" stroke="#2a3a6a" stroke-width="8" stroke-linecap="round"/></svg></div>
+      <p class="small" style="margin:0">Investigation result</p>
+      <div class="role-name" id="sheriffResultText" style="border:4px solid currentColor;border-radius:8px;padding:2px 14px;transform:rotate(-6deg);margin-top:14px">-</div>
+    </div>
+  </div></div>
+  <button class="hold" data-hold="sheriffPeek" data-after="sheriffOkBtn">Hold to read your report</button>
+  <button class="gold" id="sheriffOkBtn" onclick="acknowledgeSheriffResult()" disabled>Got it</button>
 </div>
 
 <!-- LOVER REVEAL -->
 <div id="screen-lover-reveal" class="screen">
-  <div class="card role-box">
-    <p class="small">Fate has spoken</p>
-    <div class="role-name lover-btn" style="border:none; background:none !important; color:#d47a9c;" id="loverRevealText">-</div>
-    <p class="role-desc">If either of you dies, the other dies of heartbreak. If you're both still alive when the game ends, you win together as a pair — regardless of which main side wins.</p>
-  </div>
-  <button class="gold" onclick="acknowledgeLoverReveal()">Got it</button>
+  <div class="peek" id="loverPeek"><div class="flip">
+    <div class="face back">Fate has spoken<small>Hold the button to look. Let go to hide it.</small></div>
+    <div class="face front">
+      <div style="display:flex;gap:18px;align-items:flex-end;justify-content:center;margin-bottom:8px" id="loverCandles"></div>
+      <div class="role-name" style="color:#c2334a;font-size:26px" id="loverRevealText">-</div>
+      <p class="role-desc">Your two candles share one wick. If either of you dies, the other dies of heartbreak. If you're both still alive when the game ends, you win together as a pair — regardless of which main side wins.</p>
+    </div>
+  </div></div>
+  <button class="hold" data-hold="loverPeek" data-after="loverOkBtn">Hold to look</button>
+  <button class="gold" id="loverOkBtn" onclick="acknowledgeLoverReveal()" disabled>Got it</button>
 </div>
 
 <!-- NECROMANCER ASK -->
@@ -296,12 +475,13 @@
 
 <!-- NECROMANCER WAITING (for the asker) -->
 <div id="screen-necromancer-waiting" class="screen">
-  <div class="waiting-icon">👻</div>
+  <div class="art" id="necroWaitArt"></div>
   <p class="center small" id="necromancerWaitingText">Waiting for their answer...</p>
 </div>
 
 <!-- NECROMANCER ANSWER (for the dead player being asked) -->
 <div id="screen-necromancer-answer" class="screen">
+  <div class="art" id="necroDeadArt"></div>
   <div class="card">
     <h2 style="margin-top:0">You're being asked a question</h2>
     <p class="small" id="necromancerAskerLabel"></p>
@@ -313,18 +493,23 @@
 
 <!-- NECROMANCER RESULT (for the necromancer, once answered) -->
 <div id="screen-necromancer-result" class="screen">
-  <div class="card role-box">
-    <p class="small">You asked <span id="necromancerResultTarget">-</span>:</p>
-    <p style="font-size:1.05rem; margin:10px 0" id="necromancerResultQuestion">-</p>
-    <div class="role-name necromancer" id="necromancerResultAnswer">-</div>
-    <p class="role-desc">Remember — the dead don't have to tell the truth.</p>
-  </div>
-  <button class="gold" onclick="acknowledgeNecromancerResult()">Got it</button>
+  <div class="peek" id="necroPeek"><div class="flip">
+    <div class="face back">The dead have answered<small>Hold the button to see it. Let go to hide it.</small></div>
+    <div class="face front" style="background:#1a1626;color:#efe6d6">
+      <p class="small" style="margin:0;color:#b9b0d0">You asked <span id="necromancerResultTarget">-</span>:</p>
+      <p style="font-size:1.05rem; margin:8px 0 4px" id="necromancerResultQuestion">-</p>
+      <div class="art" id="necroBoard" style="width:100%;height:170px;margin:4px 0;background:none;border:0"></div>
+      <div class="role-name necromancer" id="necromancerResultAnswer">-</div>
+      <p class="role-desc" style="color:#b9b0d0">Remember — the dead don't have to tell the truth.</p>
+    </div>
+  </div></div>
+  <button class="hold" data-hold="necroPeek" data-after="necroOkBtn">Hold to see the answer</button>
+  <button class="gold" id="necroOkBtn" onclick="acknowledgeNecromancerResult()" disabled>Got it</button>
 </div>
 
 <!-- WAITING (generic) -->
 <div id="screen-waiting" class="screen">
-  <div class="waiting-icon">🌙</div>
+  <div class="art" id="waitArt"></div>
   <p class="center small" id="waitingText">Waiting...</p>
   <div class="card" id="publicLogBoxWaiting"></div>
 </div>
@@ -339,7 +524,16 @@
 </div>
 
 <!-- DAY -->
+<!-- SUSPENSE: waiting for the narrator to play the animation -->
+<div id="screen-fxwait" class="screen">
+  <div class="art" id="fxWaitArt"></div>
+  <div class="card center">
+    <h2 style="margin-top:0" id="fxWaitTitle">Morning</h2>
+    <p class="small" style="margin:0">Listen to the narrator…</p>
+  </div>
+</div>
 <div id="screen-day" class="screen">
+  <div class="art" id="dayArt"></div>
   <div class="status-pill">Daytime — discuss in person</div>
   <div class="card" id="dayLogBox">
     <h2 style="margin-top:0">What happened</h2>
@@ -361,56 +555,28 @@
 
 <!-- NARRATOR DASHBOARD -->
 <div id="screen-narrator" class="screen">
-  <div class="status-pill" id="narratorPhasePill">-</div>
-  <div class="card">
-    <h2 style="margin-top:0">Players</h2>
-    <div id="narratorPlayerList"></div>
-  </div>
-  <div class="card" id="narratorNightBox" style="display:none">
-    <h2 style="margin-top:0">Night actions</h2>
-    <div id="narratorNightInfo"></div>
-    <button class="green" id="resolveNightBtn" onclick="resolveNight()">Resolve Night</button>
-  </div>
-  <div class="card" id="narratorBodyguardBox" style="display:none">
-    <h2 style="margin-top:0">Bodyguard</h2>
-    <div id="narratorBodyguardInfo"></div>
-  </div>
-  <div class="card" id="narratorLoversBox" style="display:none">
-    <h2 style="margin-top:0">Lovers</h2>
-    <div id="narratorLoversInfo"></div>
-  </div>
-  <div class="card" id="narratorNecromancerBox" style="display:none">
-    <h2 style="margin-top:0">Necromancer</h2>
-    <div id="narratorNecromancerInfo"></div>
-  </div>
-  <div class="card" id="narratorDayBox" style="display:none">
-    <h2 style="margin-top:0">Day</h2>
-    <div id="narratorDayInfo"></div>
-    <button class="gold" onclick="startVote()">Open Voting</button>
-  </div>
-  <div class="card" id="narratorVoteBox" style="display:none">
-    <h2 style="margin-top:0">Votes</h2>
-    <div id="narratorVoteInfo"></div>
-    <button class="green" onclick="resolveVote()">Resolve Vote</button>
-  </div>
-  <div class="card" id="narratorAdvanceBox" style="display:none">
-    <p class="small">No winner yet — round continues.</p>
-    <button class="gold" onclick="startNextNight()">Start Next Night</button>
-  </div>
-  <div class="card">
-    <h2 style="margin-top:0">Game log</h2>
-    <div id="narratorLogList"></div>
-  </div>
+  <div class="nhdr" id="narHdr"></div>
+  <div class="rib" id="narRib"></div>
+  <div class="next" id="narNow"></div>
+  <div class="card" id="narChoices" style="display:none"></div>
+  <div class="card tally" id="narTally" style="display:none"></div>
+  <div class="card" id="narTown"></div>
+  <details class="nlog"><summary>Game log</summary><div id="narratorLogList"></div></details>
 </div>
 
 <!-- ENDED -->
 <div id="screen-ended" class="screen">
+  <div class="card" id="endedFxBox" style="display:none;border-color:var(--accent2)">
+    <h2 style="margin-top:0">Animation ready</h2>
+    <div id="endedFxStory"></div>
+    <button class="gold" onclick="playFxForEveryone()">Play it on every phone</button>
+  </div>
   <div class="card center">
     <h2 style="margin-top:0" id="winnerTitle">Game Over</h2>
     <p class="small" id="winnerSub"></p>
   </div>
   <div class="card center" id="loversWinBox" style="display:none">
-    <h2 style="margin-top:0; color:#d47a9c">💔 The Lovers Also Win!</h2>
+    <h2 style="margin-top:0; color:#e56b7a">The Lovers also win</h2>
     <p class="small" id="loversWinText"></p>
   </div>
   <div class="card">
@@ -420,6 +586,8 @@
   <button class="secondary" onclick="backToStart()">Back to start</button>
 </div>
 
+</div>
+<div id="fx" onclick="skipFxStep()"><div id="fxStage"></div><div class="skip">Tap to skip</div></div>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
@@ -462,7 +630,412 @@ const ROLE_INFO = {
   civilian: { label: "Civilian", desc: "You have no special powers. Use the day discussion to find the Mafia.", cls: "civilian" }
 };
 
+
+// =====================================================================
+// ANIMATIONS
+// Public moments are written by the narrator as gameData.fx = { id, status, round, wait, steps }.
+// Every phone plays the steps once, in order. In suspense mode with narrator cues, `wait` holds
+// them until the narrator taps Play. Private moments are drawn inside each player's own screens.
+// =====================================================================
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+let fxGen = 0;
+const fxWait = ms => { const g = fxGen; return new Promise((res, rej) => setTimeout(() => g === fxGen ? res() : rej("skip"), reduceMotion ? Math.min(ms, 80) : ms)); };
+const A = (el, kf, o) => (el && !reduceMotion) ? el.animate(kf, Object.assign({ fill: "both", easing: "cubic-bezier(.3,.7,.3,1)" }, o)) : null;
+const esc = s => escapeHtml(String(s == null ? "" : s));
+
+// ---------- scenery ----------
+function townSVG(lit, col) {
+  let s = `<svg class="town" viewBox="0 0 290 200" preserveAspectRatio="none">`;
+  [[0,90,40],[38,60,34],[70,110,46],[114,74,30],[142,130,40],[180,80,36],[214,104,42],[254,70,36]].forEach(([x, h, w], i) => {
+    s += `<rect x="${x}" y="${200 - h}" width="${w}" height="${h}" fill="${col || "#0b0a12"}"/>`;
+    for (let yy = 200 - h + 12; yy < 190; yy += 18) for (let xx = x + 7; xx < x + w - 8; xx += 12)
+      s += `<rect class="win" x="${xx}" y="${yy}" width="5" height="8" fill="${lit && (xx * 7 + yy * 3 + i) % 5 < 2 ? "#f2c66d" : "#1d1a26"}"/>`;
+  });
+  return s + `</svg>`;
+}
+const starsHTML = n => Array.from({ length: n }, (_, i) => `<i class="star" style="left:${(i * 37) % 96 + 2}%;top:${(i * 53) % 44 + 3}%;opacity:${.3 + (i % 5) / 7}"></i>`).join("");
+const ntag = (n, r, cls = "") => `<div class="ntag ${cls}"><div class="n">${esc(n)}</div>${r ? `<div class="r">${esc(r)}</div>` : ""}</div>`;
+const capHTML = (t, s, pos = "mid") => `<div class="cap ${pos}"><div class="t">${t}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
+const heartSVG = (c = "#d23a4a") => `<svg viewBox="0 0 40 36" width="40" height="36"><path d="M20 34 C 6 24 0 16 0 9 C 0 3 5 0 10 0 C 14 0 18 3 20 6 C 22 3 26 0 30 0 C 35 0 40 3 40 9 C 40 16 34 24 20 34 Z" fill="${c}"/></svg>`;
+const candleSVG = (x, top, w = 34) => `<svg class="cdl" viewBox="0 0 40 70" style="position:absolute;left:${x};top:${top};width:${w}px;margin-left:-${w / 2}px;z-index:5;overflow:visible"><rect x="12" y="30" width="16" height="40" fill="#efe6d6"/><rect x="19" y="24" width="2" height="7" fill="#3a2a20"/><path class="fl" d="M20 4 C 27 16 27 24 20 28 C 13 24 13 16 20 4 Z" fill="#f2b84b" style="transform-origin:20px 28px"/><circle class="smk" cx="20" cy="16" r="6" fill="#bdb6c4" opacity="0"/></svg>`;
+const fedoraSVG = (w, c = "#efe6d6") => `<svg viewBox="0 0 80 40" width="${w}"><path d="M10 30 H70 L62 24 H18 Z" fill="${c}"/><path d="M22 24 C 24 6 56 6 58 24 Z" fill="${c}"/><rect x="22" y="20" width="36" height="4" fill="#a3242a"/></svg>`;
+const ROLE_ICON = {
+  mafia: fedoraSVG(64, "#2a1c1e"),
+  doctor: `<svg viewBox="0 0 30 30" width="56"><path d="M11 2h8v9h9v8h-9v9h-8v-9H2v-8h9z" fill="#e05a5a"/></svg>`,
+  sheriff: `<svg viewBox="0 0 60 60" width="56"><circle cx="24" cy="24" r="16" fill="none" stroke="#2a3a6a" stroke-width="6"/><path d="M36 36 L54 54" stroke="#2a3a6a" stroke-width="8" stroke-linecap="round"/></svg>`,
+  bodyguard: `<svg viewBox="0 0 60 70" width="50"><path d="M30 2 L56 12 V34 C56 52 44 62 30 68 C16 62 4 52 4 34 V12 Z" fill="#c9a54a" stroke="#6b5420" stroke-width="3"/></svg>`,
+  necromancer: `<svg viewBox="0 0 40 70" width="30"><rect x="12" y="30" width="16" height="40" fill="#cfc6e8"/><path d="M20 4 C 27 16 27 24 20 28 C 13 24 13 16 20 4 Z" fill="#7f95ff"/></svg>`,
+  civilian: `<svg viewBox="0 0 60 56" width="56"><path d="M6 26 L30 6 L54 26 V52 H6 Z" fill="#8a6a4a"/><rect x="24" y="34" width="12" height="18" fill="#3a2418"/><rect x="12" y="30" width="8" height="8" fill="#f2c66d"/></svg>`
+};
+const boardSVG = `<svg viewBox="0 0 240 140" style="position:absolute;left:50%;top:14%;width:230px;margin-left:-115px;z-index:4"><rect x="4" y="4" width="232" height="132" rx="12" fill="#3a2418" stroke="#c9a54a" stroke-width="3"/><text x="40" y="50" font-family="Limelight, Georgia, serif" font-size="26" fill="#efe6d6">YES</text><text x="160" y="50" font-family="Limelight, Georgia, serif" font-size="26" fill="#efe6d6">NO</text><text x="120" y="118" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-size="11" fill="#c9a54a" letter-spacing="3">GOODBYE</text></svg>
+  <svg class="pl" viewBox="0 0 50 60" style="position:absolute;left:50%;top:30%;width:46px;margin-left:-23px;z-index:5"><path d="M25 2 C 44 14 48 40 25 58 C 2 40 6 14 25 2 Z" fill="#efe6d6" stroke="#6b5420" stroke-width="2"/><circle cx="25" cy="26" r="8" fill="rgba(120,140,220,.5)" stroke="#6b5420" stroke-width="2"/></svg>`;
+const hideCap = el => { const c = el.querySelector(".cap"); if (c) c.style.opacity = 0; return c; };
+const showCap = (c, delay = 0) => { if (!c) return; if (reduceMotion) { c.style.opacity = 1; return; } A(c, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay }); };
+
+// ---------- PUBLIC MOMENTS (full-screen overlay) ----------
+const FX = {
+  async night(el, s) {
+    el.innerHTML = `<div class="sky day"></div><div class="sky night" style="opacity:0"></div>${starsHTML(26)}<div class="moon"></div>${townSVG(false)}${capHTML("Night " + (s.round || ""), "Close your eyes… or keep them on your own screen.", "top")}`;
+    const n = el.querySelector(".sky.night"), m = el.querySelector(".moon"), c = hideCap(el);
+    if (reduceMotion) { n.style.opacity = 1; c.style.opacity = 1; return; }
+    A(n, [{ opacity: 0 }, { opacity: 1 }], { duration: 1600 });
+    A(m, [{ transform: "translateY(320px)" }, { transform: "none" }], { duration: 1800 });
+    el.querySelectorAll(".star").forEach((st, i) => A(st, [{ opacity: 0 }, { opacity: st.style.opacity }], { duration: 600, delay: 900 + i * 40 }));
+    el.querySelectorAll(".win").forEach((x, i) => { if ((i * 7) % 5 < 2) setTimeout(() => x.setAttribute("fill", "#f2c66d"), 1000 + (i * 53) % 900); });
+    showCap(c, 1300);
+    await fxWait(2200);
+  },
+  async kill(el, s) {
+    el.innerHTML = `<div class="sky dawn"></div>${townSVG(false, "#2a2230")}<div class="tagc">${ntag(s.name)}</div>${candleSVG("50%", "17%")}
+      <svg class="slash" viewBox="0 0 150 80" style="position:absolute;left:50%;top:30%;width:180px;transform:translateX(-50%);z-index:6"><path d="M4 70 L146 10" stroke="#a3242a" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+      ${capHTML("Found at dawn", `The Mafia struck. ${esc(s.name)} is dead.`, "mid")}`;
+    const fl = el.querySelector(".fl"), smk = el.querySelector(".smk"), t = el.querySelector(".ntag"), sl = el.querySelector(".slash path"), c = hideCap(el);
+    if (reduceMotion) { fl.style.opacity = 0; sl.style.strokeDashoffset = 0; t.style.filter = "grayscale(1) brightness(.6)"; c.style.opacity = 1; return; }
+    A(fl, [{ transform: "scaleY(1)" }, { transform: "scaleY(1.2)" }], { duration: 400, iterations: 3, direction: "alternate", fill: "none" });
+    await fxWait(1300);
+    A(fl, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.2)" }], { duration: 350 });
+    A(smk, [{ opacity: .7, transform: "translateY(0) scale(.5)" }, { opacity: 0, transform: "translateY(-30px) scale(2)" }], { duration: 1200 });
+    await fxWait(450);
+    A(sl, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 280, easing: "ease-in" });
+    A(t, [{ filter: "none", transform: "rotate(0)" }, { filter: "grayscale(1) brightness(.6)", transform: "rotate(-8deg) translateY(10px)" }], { duration: 900, delay: 200 });
+    showCap(c, 600);
+    await fxWait(1300);
+  },
+  async save(el, s) {
+    el.innerHTML = `<div class="sky dawn"></div>${townSVG(false, "#2a2230")}<div class="tagc">${ntag(s.name)}</div>${candleSVG("50%", "17%")}
+      <i class="spark" style="position:absolute;left:50%;top:-20px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#eafff2;box-shadow:0 0 14px 6px #6fd39a;z-index:6;opacity:0"></i>
+      ${capHTML("Saved!", `For a moment it looked like the end. The Doctor got to ${esc(s.name)} in time.`, "mid")}`;
+    const fl = el.querySelector(".fl"), smk = el.querySelector(".smk"), t = el.querySelector(".ntag"), sp = el.querySelector(".spark"), c = hideCap(el);
+    if (reduceMotion) { c.style.opacity = 1; return; }
+    const cdl = el.querySelector(".cdl"), wickY = cdl.getBoundingClientRect().top - el.getBoundingClientRect().top + 14;
+    A(fl, [{ transform: "scaleY(1)" }, { transform: "scaleY(1.2)" }], { duration: 350, iterations: 3, direction: "alternate", fill: "none" });
+    await fxWait(1100);
+    A(fl, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.2)" }], { duration: 350 });
+    A(smk, [{ opacity: .7, transform: "translateY(0) scale(.5)" }, { opacity: 0, transform: "translateY(-30px) scale(2)" }], { duration: 1200 });
+    A(t, [{ filter: "none" }, { filter: "grayscale(1) brightness(.6)" }], { duration: 800 });
+    await fxWait(1300);
+    A(sp, [{ opacity: 1, transform: "translateY(0)" }, { opacity: 1, transform: `translateY(${wickY + 20}px)` }], { duration: 500, easing: "ease-in" });
+    await fxWait(500);
+    A(sp, [{ opacity: 1, transform: `translateY(${wickY + 20}px) scale(1)` }, { opacity: 0, transform: `translateY(${wickY + 20}px) scale(3)` }], { duration: 400 });
+    A(fl, [{ opacity: 0, transform: "scale(.2)", fill: "#eafff2" }, { opacity: 1, transform: "scale(1.5)", fill: "#bff5d4" }, { opacity: 1, transform: "scale(1)", fill: "#f2b84b" }], { duration: 700 });
+    A(t, [{ filter: "grayscale(1) brightness(.6)", boxShadow: "0 0 0 #6fd39a" }, { filter: "none", boxShadow: "0 0 40px #6fd39a" }, { filter: "none", boxShadow: "0 10px 24px rgba(0,0,0,.5)" }], { duration: 1000 });
+    showCap(c, 400);
+    await fxWait(1200);
+  },
+  async guard(el, s) {
+    el.innerHTML = `<div class="sky dawn"></div>${townSVG(false, "#2a2230")}
+      <div class="tagc" style="top:22%">${ntag(s.target)}</div>
+      <div class="tagc shield" style="top:36%;z-index:5">${ntag(s.bg, "", "small")}<svg viewBox="0 0 60 70" style="position:absolute;left:50%;top:-36px;width:46px;transform:translateX(-50%)"><path d="M30 2 L56 12 V34 C56 52 44 62 30 68 C16 62 4 52 4 34 V12 Z" fill="#c9a54a" stroke="#6b5420" stroke-width="3"/><path class="crack" d="M30 6 L24 24 L34 34 L26 50 L32 66" fill="none" stroke="#2a1c10" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+      <svg class="knife" viewBox="0 0 80 16" style="position:absolute;left:-90px;top:41%;width:80px;z-index:6"><path d="M0 8 L52 2 L80 8 L52 14 Z" fill="#cfd3d8"/><rect x="0" y="5" width="20" height="6" fill="#4a2a1c"/></svg>
+      ${capHTML("A life for a life", `${esc(s.bg)} was ${esc(s.target)}'s Bodyguard and took the hit in their place.`, "low")}`;
+    const sh = el.querySelector(".shield"), k = el.querySelector(".knife"), cr = el.querySelector(".crack"), c = hideCap(el);
+    if (reduceMotion) { sh.style.filter = "grayscale(1) brightness(.55)"; c.style.opacity = 1; return; }
+    const W = el.clientWidth;
+    A(sh, [{ transform: "translateX(260px)" }, { transform: "translateX(-50%)" }], { duration: 700, easing: "cubic-bezier(.3,1.3,.5,1)" });
+    await fxWait(800);
+    A(k, [{ transform: "translateX(0)" }, { transform: `translateX(${W / 2 - 40}px)` }], { duration: 380, easing: "ease-in" });
+    await fxWait(380);
+    A(cr, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 250 });
+    A(el, [{ transform: "none" }, { transform: "translate(-5px,3px)" }, { transform: "translate(4px,-3px)" }, { transform: "none" }], { duration: 300, fill: "none" });
+    await fxWait(500);
+    A(sh, [{ transform: "translateX(-50%)", filter: "none" }, { transform: "translateX(-50%) translateY(100px) rotate(18deg)", filter: "grayscale(1) brightness(.55)" }], { duration: 900, easing: "cubic-bezier(.5,0,.8,.4)" });
+    A(k, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 200 });
+    showCap(c, 700);
+    await fxWait(1400);
+  },
+  async heart(el, s) {
+    el.innerHTML = `<div class="sky night"></div>${starsHTML(16)}${townSVG(false, "#120e18")}
+      <div class="glow" style="position:absolute;left:50%;top:36%;width:260px;height:220px;margin:-110px 0 0 -130px;background:radial-gradient(circle,rgba(242,184,75,.25),transparent 65%);z-index:2"></div>
+      ${candleSVG("36%", "26%")}${candleSVG("64%", "26%")}
+      <div style="position:absolute;left:0;right:0;top:41%;display:flex;justify-content:center;gap:20px;z-index:4"><div class="la">${ntag(s.dead, "", "small")}</div><div class="lb">${ntag(s.lover, "", "small")}</div></div>
+      ${capHTML("Two flames, one wick", `${esc(s.lover)} was secretly in love with ${esc(s.dead)}, and couldn't go on without them.`, "low")}`;
+    const [f1, f2] = el.querySelectorAll(".fl"), [s1, s2] = el.querySelectorAll(".smk"), la = el.querySelector(".la"), lb = el.querySelector(".lb"), gl = el.querySelector(".glow"), c = hideCap(el);
+    if (reduceMotion) { f1.style.opacity = f2.style.opacity = 0; la.style.filter = lb.style.filter = "grayscale(1) brightness(.55)"; c.style.opacity = 1; return; }
+    const gap = el.clientWidth * .28;
+    [f1, f2].forEach((f, i) => A(f, [{ transform: "scaleY(1)" }, { transform: "scaleY(1.15) skewX(4deg)" }], { duration: 420 + i * 90, iterations: 3, direction: "alternate", fill: "none" }));
+    await fxWait(1300);
+    A(f1, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.2)" }], { duration: 350 });
+    A(la, [{ filter: "none" }, { filter: "grayscale(1) brightness(.55)" }], { duration: 700 });
+    A(gl, [{ transform: "translateX(0)", opacity: 1 }, { transform: "translateX(40px)", opacity: .6 }], { duration: 900 });
+    A(s1, [{ opacity: .8, transform: "translate(0,0) scale(.6)" }, { opacity: .6, transform: `translate(${gap / 2}px,-24px) scale(2)`, offset: .6 }, { opacity: 0, transform: `translate(${gap}px,-6px) scale(2.6)` }], { duration: 1800, easing: "ease-in-out" });
+    await fxWait(1300);
+    A(f2, [{ transform: "scale(1) skewX(0)" }, { transform: "scale(.7) skewX(-18deg)" }, { transform: "scale(1.1) skewX(14deg)" }, { transform: "scale(.5) skewX(-10deg)" }], { duration: 600, fill: "none" });
+    await fxWait(600);
+    A(f2, [{ opacity: 1, transform: "scale(.5)" }, { opacity: 0, transform: "scale(.1)" }], { duration: 300 });
+    A(s2, [{ opacity: .8, transform: "translateY(0) scale(.6)" }, { opacity: 0, transform: "translateY(-40px) scale(2.4)" }], { duration: 1400 });
+    A(gl, [{ opacity: .6 }, { opacity: 0 }], { duration: 600 });
+    A(lb, [{ filter: "none" }, { filter: "grayscale(1) brightness(.55)" }], { duration: 700 });
+    showCap(c, 400);
+    await fxWait(1200);
+  },
+  async seance(el) {
+    el.innerHTML = `<div class="sky dawn"></div>${townSVG(false, "#2a2230")}
+      <div class="mist" style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 34%,rgba(150,170,255,.35),transparent 55%);z-index:2;opacity:0"></div>
+      ${candleSVG("50%", "22%")}
+      ${[0, 1, 2].map(() => `<i class="wisp" style="position:absolute;left:50%;top:23%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:rgba(190,205,255,.7);filter:blur(4px);z-index:6;opacity:0"></i>`).join("")}
+      ${capHTML("A blue flame", "Someone spoke with the dead last night…", "mid")}`;
+    const fl = el.querySelector(".fl"), mist = el.querySelector(".mist"), ws = el.querySelectorAll(".wisp"), c = hideCap(el);
+    fl.style.opacity = 0;
+    if (reduceMotion) { fl.style.opacity = 1; fl.style.fill = "#7f95ff"; mist.style.opacity = 1; c.style.opacity = 1; return; }
+    await fxWait(600);
+    A(fl, [{ opacity: 0, transform: "scale(.2)", fill: "#c9d4ff" }, { opacity: 1, transform: "scale(1.4)", fill: "#9fb0ff" }, { opacity: .9, transform: "scale(1)", fill: "#7f95ff" }], { duration: 900 });
+    A(mist, [{ opacity: 0 }, { opacity: 1 }], { duration: 1200 });
+    await fxWait(900);
+    A(fl, [{ transform: "scaleY(1) skewX(0)", fill: "#7f95ff" }, { transform: "scaleY(1.35) skewX(8deg)", fill: "#b8c4ff" }], { duration: 450, iterations: 5, direction: "alternate", fill: "none" });
+    ws.forEach((w, i) => A(w, [{ opacity: .8, transform: "translate(0,0) scale(.6)" }, { opacity: 0, transform: `translate(${(i - 1) * 50}px,-120px) scale(2.4)` }], { duration: 2200, delay: i * 500, iterations: 2, fill: "none" }));
+    showCap(c, 400);
+    await fxWait(2600);
+    A(fl, [{ opacity: .9, transform: "scale(1)" }, { opacity: 0, transform: "scale(.1)" }], { duration: 500 });
+    A(mist, [{ opacity: 1 }, { opacity: .3 }], { duration: 1200 });
+    await fxWait(500);
+  },
+  async vote(el, s) {
+    el.innerHTML = `<div class="sky day"></div>${townSVG(false, "#6b4a48")}<div class="tagc">${ntag(s.name)}</div>
+      ${Array.from({ length: Math.min(8, Math.max(1, s.votes || 1)) }, (_, i) => `<div class="ballot" style="position:absolute;width:26px;height:18px;background:#fffaf0;border:1px solid #b9a98f;border-radius:2px;left:${[5, 80, 10, 85, 45, 20, 70, 50][i]}%;top:${[80, 84, 10, 14, 92, 60, 62, 6][i]}%;z-index:5"></div>`).join("")}
+      <div class="stamp" style="color:#a3242a;top:37%;opacity:0">VOTED OUT</div>
+      ${capHTML("The town has spoken", `${s.votes} vote${s.votes === 1 ? "" : "s"} for ${esc(s.name)}.`, "low light")}`;
+    const st = el.querySelector(".stamp"), t = el.querySelector(".ntag"), c = hideCap(el);
+    if (reduceMotion) { st.style.opacity = 1; c.style.opacity = 1; el.querySelectorAll(".ballot").forEach(b => b.remove()); return; }
+    const p = el.getBoundingClientRect();
+    el.querySelectorAll(".ballot").forEach((b, i) => {
+      const r = b.getBoundingClientRect();
+      const dx = p.width / 2 - (r.left - p.left) - 13, dy = p.height * .34 - (r.top - p.top);
+      A(b, [{ transform: "none", opacity: 1 }, { transform: `translate(${dx}px,${dy}px) rotate(${i * 40 - 80}deg) scale(.6)`, opacity: 0 }], { duration: 600, delay: 200 + i * 200, easing: "ease-in" });
+    });
+    await fxWait(1400 + Math.min(8, s.votes || 1) * 60);
+    A(st, [{ opacity: 0, transform: "translate(-50%,-50%) rotate(-12deg) scale(3)" }, { opacity: 1, transform: "translate(-50%,-50%) rotate(-12deg) scale(1)" }], { duration: 380, easing: "cubic-bezier(.3,1.3,.5,1)" });
+    A(t, [{ filter: "none" }, { filter: "grayscale(1) brightness(.75)" }], { duration: 600, delay: 300 });
+    showCap(c, 300);
+    await fxWait(1200);
+  },
+  async tie(el) {
+    el.innerHTML = `<div class="sky day"></div>${townSVG(false, "#6b4a48")}
+      <svg viewBox="0 0 200 160" style="position:absolute;left:50%;top:16%;width:220px;margin-left:-110px;z-index:4"><rect x="96" y="30" width="8" height="110" fill="#6b5420"/><rect x="60" y="136" width="80" height="10" rx="3" fill="#6b5420"/><circle cx="100" cy="28" r="7" fill="#c9a54a"/>
+        <g class="beam" style="transform-origin:100px 30px"><rect x="20" y="27" width="160" height="6" rx="3" fill="#c9a54a"/><path d="M30 33 L10 80 H50 Z M170 33 L150 80 H190 Z" fill="none" stroke="#6b5420" stroke-width="2"/><path d="M6 80 H54 C 50 92 10 92 6 80 Z M146 80 H194 C 190 92 150 92 146 80 Z" fill="#c9a54a"/></g></svg>
+      ${capHTML("A tied vote", "No one was eliminated today.", "low light")}`;
+    const b = el.querySelector(".beam"), c = hideCap(el);
+    if (reduceMotion) { c.style.opacity = 1; return; }
+    A(b, [{ transform: "rotate(0)" }, { transform: "rotate(-12deg)" }, { transform: "rotate(9deg)" }, { transform: "rotate(-5deg)" }, { transform: "rotate(2deg)" }, { transform: "rotate(0)" }], { duration: 2200, easing: "ease-in-out" });
+    showCap(c, 1600);
+    await fxWait(2600);
+  },
+  async role(el, s) {
+    const info = ROLE_INFO[s.role] || ROLE_INFO.civilian;
+    el.innerHTML = `<div class="sky dawn"></div>${townSVG(false, "#2a2230")}
+      <div style="position:absolute;left:50%;top:18%;width:170px;height:230px;margin-left:-85px;perspective:800px;z-index:4"><div class="flip" style="position:absolute;inset:0;transform-style:preserve-3d">
+        <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center">${ntag(s.name, "Rest in peace")}</div>
+        <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);background:#efe6d6;border-radius:8px;outline:2px solid #c9a54a;outline-offset:-7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#221a1c">
+          ${ROLE_ICON[s.role] || ""}<div class="role-name ${info.cls}" style="margin:0;font-size:28px">${esc(info.label)}</div><div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b5a4c">${esc(s.name)}</div></div>
+      </div></div>
+      ${capHTML(`${esc(s.name)} was ${/^[aeiou]/i.test(info.label) ? "an" : "a"} ${esc(info.label)}`, "", "low")}`;
+    const f = el.querySelector(".flip"), c = hideCap(el);
+    if (reduceMotion) { f.style.transform = "rotateY(180deg)"; c.style.opacity = 1; return; }
+    await fxWait(900);
+    A(f, [{ transform: "rotateY(0)" }, { transform: "rotateY(180deg)" }], { duration: 900, easing: "cubic-bezier(.4,0,.2,1)" });
+    showCap(c, 900);
+    await fxWait(1800);
+  },
+  async town(el) {
+    el.innerHTML = `<div class="sky night"></div><div class="sky day" style="opacity:0"></div><svg class="sun" viewBox="0 0 100 100" style="position:absolute;left:50%;top:40%;width:130px;margin-left:-65px"><circle cx="50" cy="50" r="40" fill="#ffd27a"/></svg>${townSVG(true, "#3a2a2a")}${capHTML("The town wins", "Every member of the Mafia has been found.", "top light")}`;
+    const c = hideCap(el), sun = el.querySelector(".sun");
+    if (reduceMotion) { el.querySelectorAll(".sky")[1].style.opacity = 1; sun.style.transform = "translateY(-30px)"; c.style.opacity = 1; return; }
+    A(el.querySelectorAll(".sky")[1], [{ opacity: 0 }, { opacity: 1 }], { duration: 2000 });
+    A(sun, [{ transform: "translateY(180px)" }, { transform: "translateY(-30px)" }], { duration: 2200, easing: "ease-out" });
+    showCap(c, 1400);
+    await fxWait(1600); confettiIn(el, ["#ffd27a", "#efe6d6", "#6fd39a", "#c9a54a"]);
+    await fxWait(1800);
+  },
+  async mafia(el) {
+    el.innerHTML = `<div class="sky night"></div><div class="sky red" style="opacity:0"></div>${townSVG(true)}
+      <div class="hat" style="position:absolute;left:50%;top:30%;margin-left:-90px;z-index:4">${fedoraSVG(180, "#0a0608")}</div>
+      ${capHTML("The Mafia wins", "The family runs this town now.", "top")}`;
+    const c = hideCap(el);
+    if (reduceMotion) { el.querySelectorAll(".sky")[1].style.opacity = 1; c.style.opacity = 1; return; }
+    const lit = [...el.querySelectorAll(".win")].filter(x => x.getAttribute("fill") === "#f2c66d");
+    A(el.querySelectorAll(".sky")[1], [{ opacity: 0 }, { opacity: 1 }], { duration: 2400 });
+    lit.forEach((x, i) => setTimeout(() => x.setAttribute("fill", "#1d1a26"), 300 + i * 70));
+    A(el.querySelector(".hat"), [{ transform: "translateY(140px) scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 1200, delay: 900, easing: "cubic-bezier(.3,1.2,.5,1)" });
+    showCap(c, 1600);
+    await fxWait(3000);
+  },
+  async lovers(el, s) {
+    el.innerHTML = `<div class="sky dawn"></div>${townSVG(true, "#3a2a2a")}
+      <div class="pair" style="position:absolute;left:0;right:0;top:34%;display:flex;justify-content:center;align-items:center;gap:8px;z-index:6">${ntag(s.a, "", "small")}<div class="hh">${heartSVG()}</div>${ntag(s.b, "", "small")}</div>
+      ${capHTML("And the lovers win too", `${esc(s.a)} and ${esc(s.b)} survived together.`, "low")}`;
+    const box = el.querySelector(".pair"), c = hideCap(el);
+    if (reduceMotion) { c.style.opacity = 1; return; }
+    A(box, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: "cubic-bezier(.3,1.3,.5,1)" });
+    A(el.querySelector(".hh"), [{ transform: "scale(1)" }, { transform: "scale(1.25)" }], { duration: 500, iterations: Infinity, direction: "alternate" });
+    showCap(c, 300);
+    for (let i = 0; i < 10; i++) {
+      const h = document.createElement("div"); h.innerHTML = heartSVG(i % 2 ? "#e56b7a" : "#d23a4a");
+      h.style.cssText = `position:absolute;left:${8 + i * 9}%;bottom:-40px;z-index:5`; el.appendChild(h);
+      A(h, [{ transform: "translateY(0) scale(.5)", opacity: 1 }, { transform: `translateY(-${420 + i * 20}px) scale(.7)`, opacity: 0 }], { duration: 2600 + i * 150, delay: i * 120, easing: "ease-out" });
+    }
+    await fxWait(3000);
+  }
+};
+FX.casefile = async function (el, s) {
+  el.innerHTML = `<div class="sky" style="background:rgba(8,6,10,.92)"></div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:900px">
+    <div class="folder"><div class="inside"><h4>Case ${esc(s.code)}</h4>${s.count} suspects<br>${esc(s.cast)}${s.lovers ? "<br>Two hearts, one wick" : ""}<br><span class="st2">Open</span></div>
+    <div class="cover"><b>CASE FILE</b><small>CONFIDENTIAL</small></div></div></div>`;
+  const f = el.querySelector(".folder"), c = el.querySelector(".cover");
+  if (reduceMotion) { c.style.display = "none"; await fxWait(1500); return; }
+  A(f, [{ transform: "translateY(520px) rotate(-6deg)" }, { transform: "translateY(0) rotate(-2deg)" }], { duration: 700, delay: 150, easing: "cubic-bezier(.3,1.2,.5,1)" });
+  A(c, [{ transform: "rotateX(0)" }, { transform: "rotateX(-170deg)" }], { duration: 900, delay: 1200, easing: "cubic-bezier(.4,0,.2,1)" });
+  await fxWait(2300);
+};
+function confettiIn(el, cols) {
+  if (reduceMotion) return;
+  for (let i = 0; i < 50; i++) {
+    const p = document.createElement("i");
+    p.style.cssText = `position:absolute;left:${Math.random() * 100}%;top:-10px;width:7px;height:4px;background:${cols[i % cols.length]};z-index:7`;
+    el.appendChild(p);
+    A(p, [{ transform: "translateY(0) rotate(0)" }, { transform: `translateY(${el.clientHeight + 40}px) rotate(${720 * Math.random()}deg)` }], { duration: 2200 + Math.random() * 1500, delay: Math.random() * 900, easing: "ease-in" });
+  }
+}
+
+// ---------- the player ----------
+const FX_HOLD = 1700;
+let fxQueue = [], fxBusy = false, fxSeen = null;
+async function playFx(steps) {
+  fxQueue.push(...steps.filter(s => FX[s.t]));
+  if (fxBusy || !fxQueue.length) return;
+  fxBusy = true;
+  const layer = document.getElementById("fx"), stage = document.getElementById("fxStage");
+  layer.classList.add("on");
+  requestAnimationFrame(() => layer.classList.add("show"));
+  while (fxQueue.length) {
+    const s = fxQueue.shift();
+    fxGen++;
+    stage.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    stage.style.transform = "translateX(-50%)";
+    try {
+      await FX[s.t](stage, s);
+      await fxWait(FX_HOLD);
+    } catch (e) { if (e !== "skip") console.warn("fx", e); }
+  }
+  layer.classList.remove("show");
+  setTimeout(() => {
+    if (fxBusy) return;
+    layer.classList.remove("on");
+    stage.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    stage.innerHTML = "";
+  }, 450);
+  fxBusy = false;
+  render();
+}
+function skipFxStep() { fxGen++; }
+
+// Should this phone play gameData.fx now? Called on every game update.
+function fxStorageKey() { return "mafiaFx_" + gameCode; }
+function markFxSeen(id) { fxSeen = id; try { localStorage.setItem(fxStorageKey(), String(id)); } catch (e) {} }
+function fxPending() {
+  const fx = gameData && gameData.fx;
+  return !!(fx && fx.id > (fxSeen || 0) && fx.wait && fx.status === gameData.status && fx.round === gameData.round);
+}
+function checkFx() {
+  const fx = gameData.fx;
+  if (fxSeen === null) {
+    let stored = null;
+    try { stored = localStorage.getItem(fxStorageKey()); } catch (e) {}
+    // First look at this room on this device: don't replay anything that happened before we arrived.
+    fxSeen = stored !== null ? +stored : (fx && fx.id ? fx.id : 0);
+  }
+  if (!fx || !fx.id || fx.id <= fxSeen) return;
+  if (fx.status !== gameData.status || fx.round !== gameData.round) { markFxSeen(fx.id); return; } // the game moved on
+  if (fx.skip) { markFxSeen(fx.id); return; } // animations switched off
+  if (fx.wait) return; // suspense mode: held until the narrator taps Play
+  markFxSeen(fx.id);
+  playFx(fx.steps || []);
+}
+
+// Narrator side: build the fx record that goes into the same update as the state change.
+function fxAllowed() { return !(gameData.suspenseMode === true && gameData.suspenseFx === false); }
+function addFx(updates, status, round, steps, cueable) {
+  if (!steps.length) return;
+  // Always recorded so the narrator gets a recap; `skip` means players don't animate it.
+  const skip = !fxAllowed();
+  updates["fx"] = { id: Date.now(), status, round, steps, skip, wait: !skip && !!(cueable && gameData.suspenseMode === true) };
+}
+function playFxForEveryone() {
+  if (!isNarrator || !gameData.fx) return;
+  gameRef.child("fx/wait").set(false);
+}
+
+// ---------- PRIVATE ART (inside a player's own screens) ----------
+const artKeys = {};
+function setArt(id, key, html, after) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (artKeys[id] === key) return;
+  artKeys[id] = key;
+  el.style.display = html ? "block" : "none";
+  el.getAnimations({ subtree: true }).forEach(a => a.cancel());
+  el.innerHTML = html || "";
+  if (html && after) after(el);
+}
+const nightBase = () => `<div class="sky night"></div>${starsHTML(18)}<div class="moon"></div>${townSVG(true)}`;
+const ART = {
+  night: text => [`<div class="sky night"></div>${starsHTML(18)}<div class="moon"></div>${townSVG(true)}${capHTML("Night", `<span class="dots">${esc(text)}</span>`, "low")}`],
+  day: () => [`<div class="sky dawn"></div>${townSVG(false, "#2a2230")}`],
+  ghost: () => [`<div class="sky ghost"></div><div class="mist" style="position:absolute;inset:-20%;background:radial-gradient(ellipse at 30% 40%,rgba(190,200,255,.25),transparent 50%),radial-gradient(ellipse at 70% 60%,rgba(190,200,255,.2),transparent 50%)"></div>${townSVG(false, "#1a1c2c")}`,
+    el => A(el.querySelector(".mist"), [{ transform: "translateX(-20px)" }, { transform: "translateX(20px)" }], { duration: 4000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" })],
+  contract: (name, names) => [`${nightBase()}<div class="tagc" style="top:10%">${ntag(name)}</div>
+      <div style="position:absolute;left:0;right:0;top:56%;display:flex;justify-content:center;gap:14px;z-index:5">${names.map(n => `<div class="fd" style="text-align:center">${fedoraSVG(40)}<div style="font-size:11px;color:#efe6d6;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n)}</div></div>`).join("")}</div>
+      <div class="stamp" style="color:#ff4b55;top:40%;font-size:20px;background:rgba(10,6,10,.55)">CONTRACT</div>`,
+    async el => { const fd = el.querySelectorAll(".fd"), st = el.querySelector(".stamp"); if (reduceMotion) return; st.style.opacity = 0; fd.forEach(f => f.style.opacity = .2);
+      for (const f of fd) { await new Promise(r => setTimeout(r, 380)); A(f, [{ opacity: .2, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300 }); }
+      await new Promise(r => setTimeout(r, 350)); st.style.opacity = 1;
+      A(st, [{ opacity: 0, transform: "translate(-50%,-50%) rotate(-12deg) scale(3)" }, { opacity: 1, transform: "translate(-50%,-50%) rotate(-12deg) scale(1)" }], { duration: 380, easing: "cubic-bezier(.3,1.3,.5,1)" }); }],
+  doctorSelf: () => [`${nightBase()}<svg class="door" viewBox="0 0 100 140" style="position:absolute;left:50%;top:8%;width:86px;margin-left:-43px;z-index:4"><rect x="8" y="6" width="84" height="130" rx="4" fill="#3a2418" stroke="#c9a54a" stroke-width="3"/><rect x="20" y="18" width="60" height="44" fill="#2a190f"/><rect x="20" y="74" width="60" height="50" fill="#2a190f"/><circle cx="78" cy="78" r="5" fill="#c9a54a"/><g class="bolt"><rect x="62" y="64" width="22" height="7" rx="2" fill="#d8d8d8"/></g></svg>${capHTML("You stay home tonight", "Door bolted. If they come for you, it holds.", "low")}`,
+    el => A(el.querySelector(".bolt"), [{ transform: "translateX(26px)" }, { transform: "none" }], { duration: 500, delay: 500, easing: "cubic-bezier(.3,1.4,.5,1)" })],
+  doctor: name => [`${nightBase()}<div class="tagc" style="top:16%">${ntag(name)}</div><svg viewBox="0 0 30 30" class="cross" style="position:absolute;left:50%;top:44%;width:30px;margin-left:-15px;z-index:5"><path d="M11 2h8v9h9v8h-9v9h-8v-9H2v-8h9z" fill="#e05a5a"/></svg>${capHTML("On call tonight", `You're watching over ${esc(name)}.`, "low")}`,
+    el => A(el.querySelector(".cross"), [{ transform: "scale(1)" }, { transform: "scale(1.25)" }], { duration: 700, iterations: Infinity, direction: "alternate" })],
+  sheriff: name => [`${nightBase()}<div class="tagc" style="top:14%">${ntag(name, "Case file")}</div><svg class="glass" viewBox="0 0 60 60" style="position:absolute;left:28%;top:14%;width:50px;z-index:5"><circle cx="24" cy="24" r="16" fill="rgba(200,220,255,.18)" stroke="#c9a54a" stroke-width="5"/><path d="M36 36 L54 54" stroke="#c9a54a" stroke-width="8" stroke-linecap="round"/></svg>${capHTML(`Investigating ${esc(name)}`, `<span class="dots">Your report arrives at dawn</span>`, "low")}`,
+    el => A(el.querySelector(".glass"), [{ transform: "translate(0,0)" }, { transform: "translate(70px,14px)" }, { transform: "translate(24px,40px)" }, { transform: "translate(80px,-6px)" }, { transform: "translate(0,0)" }], { duration: 4200, iterations: Infinity, easing: "ease-in-out" })],
+  oath: name => [`${nightBase()}<div class="tagc" style="top:20%">${ntag(name)}</div><svg viewBox="0 0 200 230" style="position:absolute;left:50%;top:2%;width:150px;margin-left:-75px;z-index:5"><path class="sp" d="M100 6 L190 36 V110 C190 170 150 205 100 224 C50 205 10 170 10 110 V36 Z" fill="none" stroke="#c9a54a" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${reduceMotion ? 0 : 1}"/></svg>${capHTML(`Sworn to protect ${esc(name)}`, "If the Mafia come for them, they get you instead.", "low")}`,
+    el => A(el.querySelector(".sp"), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1400, easing: "ease-in-out" })],
+  necroAsk: (q, name) => [`<div class="sky night"></div><div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(160,175,255,.25),transparent 65%)"></div>${boardSVG}
+      <div class="q cap low"><div class="t" style="font-size:15px">"${esc(q)}"</div><div class="s">Sent to ${esc(name)}, beyond the grave…</div></div>`,
+    el => { A(el.querySelector(".pl"), [{ transform: "translate(0,0)" }, { transform: "translate(-10px,6px)" }, { transform: "translate(8px,-4px)" }, { transform: "translate(0,0)" }], { duration: 2400, iterations: Infinity });
+      A(el.querySelector(".q .t"), [{ opacity: 1, filter: "blur(0)", transform: "none" }, { opacity: 0, filter: "blur(6px)", transform: "translateY(-80px) scale(1.2)" }], { duration: 1800, delay: 1200, easing: "ease-in" }); }],
+  necroDead: q => [`<div class="sky ghost"></div><div class="mist" style="position:absolute;inset:-20%;background:radial-gradient(ellipse at 30% 40%,rgba(190,200,255,.28),transparent 50%),radial-gradient(ellipse at 70% 60%,rgba(190,200,255,.22),transparent 50%)"></div>
+      <div class="q cap mid" style="top:30%;background:none"><div class="t" style="font-size:19px">"${esc(q)}"</div></div>`,
+    el => { A(el.querySelector(".mist"), [{ transform: "translateX(-20px)" }, { transform: "translateX(20px)" }], { duration: 4000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
+      A(el.querySelector(".q .t"), [{ opacity: 0, filter: "blur(8px)", transform: "translateY(30px) scale(.9)" }, { opacity: 1, filter: "blur(0)", transform: "none" }], { duration: 1800, delay: 400 }); }]
+};
+function showArt(id, kind, ...args) {
+  const [html, after] = ART[kind](...args);
+  setArt(id, kind + "|" + JSON.stringify(args), html, after);
+}
+
+// ---------- HOLD TO LOOK ----------
+// The secret is only on screen while a thumb is on the button.
+function bindHolds() {
+  document.querySelectorAll("[data-hold]").forEach(btn => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = "1";
+    const peek = document.getElementById(btn.dataset.hold);
+    const open = e => { if (e) e.preventDefault(); peek.classList.add("open"); btn.classList.add("down");
+      if (btn.dataset.after) { const a = document.getElementById(btn.dataset.after); if (a) a.disabled = false; }
+      if (peek.onopen) peek.onopen(); };
+    const close = () => { peek.classList.remove("open"); btn.classList.remove("down"); };
+    btn.addEventListener("pointerdown", open);
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => btn.addEventListener(ev, close));
+    btn.addEventListener("contextmenu", e => e.preventDefault());
+    btn.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") open(e); });
+    btn.addEventListener("keyup", close);
+  });
+}
+function resetPeek(id, afterBtnId) {
+  const p = document.getElementById(id); if (p) p.classList.remove("open");
+  if (afterBtnId) document.getElementById(afterBtnId).disabled = true;
+}
+
 function showScreen(id) {
+  document.body.classList.toggle("bare", ["screen-landing", "screen-lobby", "screen-narrator"].includes(id));
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
@@ -470,6 +1043,7 @@ function showScreen(id) {
 function showError(msg) {
   document.getElementById("landingError").textContent = msg;
 }
+
 
 auth.onAuthStateChanged(user => {
   if (user) {
@@ -692,6 +1266,7 @@ function attachGameListener() {
     if (!gameData) return;
     setupSecretsListeners();
     refreshSharedSecrets();
+    checkFx();
     render();
   });
 }
@@ -703,6 +1278,8 @@ function render() {
 
   if (gameData.status === "lobby") {
     renderLobby();
+  } else if (!isNarrator && fxPending()) {
+    renderFxWait();
   } else if (gameData.status === "ended") {
     renderEnded();
   } else if (isNarrator) {
@@ -712,73 +1289,106 @@ function render() {
   }
 }
 
+function renderFxWait() {
+  showScreen("screen-fxwait");
+  const first = ((gameData.fx || {}).steps || [])[0] || {};
+  const isVote = first.t === "vote" || first.t === "tie";
+  document.getElementById("fxWaitTitle").textContent = isVote ? "The votes are in" : "Morning";
+  showArt("fxWaitArt", "day");
+}
+
 // ---------- LOBBY ----------
+const LOVERS_ICON = `<svg viewBox="0 0 90 70" width="44"><rect x="12" y="30" width="16" height="40" fill="#fffaf0" stroke="#c9b78f"/><path d="M20 4 C 27 16 27 24 20 28 C 13 24 13 16 20 4 Z" fill="#f2b84b"/><rect x="62" y="30" width="16" height="40" fill="#fffaf0" stroke="#c9b78f"/><path d="M70 4 C 77 16 77 24 70 28 C 63 24 63 16 70 4 Z" fill="#f2b84b"/><path d="M45 48 C 38 43 34 39 34 35 C 34 32 36 30 39 30 C 41 30 43 31 45 33 C 47 31 49 30 51 30 C 54 30 56 32 56 35 C 56 39 52 43 45 48 Z" fill="#d23a4a"/></svg>`;
+const candleIcon = lit => `<svg viewBox="0 0 40 70" width="20" height="35" style="overflow:visible"><rect x="12" y="30" width="16" height="40" fill="${lit ? "#fffaf0" : "#8a8280"}" stroke="#c9b78f"/><rect x="19" y="24" width="2" height="7" fill="#3a2a20"/>${lit ? `<path class="fl" d="M20 4 C 27 16 27 24 20 28 C 13 24 13 16 20 4 Z" fill="#f2b84b" style="transform-origin:20px 28px"/>` : `<circle cx="22" cy="14" r="5" fill="#bdb6c4" opacity=".5"/>`}</svg>`;
+ART.hero = () => [`<div class="sky night"></div>${starsHTML(22)}<div class="moon"></div>${townSVG(true)}<div class="title">MAFIA<small>A game of secrets after dark</small></div>`,
+  el => { if (reduceMotion) return; el.querySelectorAll(".win").forEach((w, i) => { if (w.getAttribute("fill") === "#f2c66d") A(w, [{ opacity: 1 }, { opacity: .35 }], { duration: 1400 + (i * 97) % 1600, iterations: Infinity, direction: "alternate", delay: (i * 131) % 2000 }); }); }];
+ART.lobby = code => [`<div class="sky night"></div>${starsHTML(18)}<div class="moon"></div>${townSVG(true)}<div class="sign"><div class="chains"><i></i><i></i></div><div class="plate"><small>ROOM</small><b>${esc(code)}</b></div></div>`];
+const ROLE_CARDS = [
+  ["doctor", "Doctor", () => gameData.includeDoctor !== false, setIncludeDoctor],
+  ["sheriff", "Sheriff", () => gameData.includeSheriff !== false, setIncludeSheriff],
+  ["bodyguard", "Bodyguard", () => gameData.includeBodyguard === true, setIncludeBodyguard],
+  ["necromancer", "Necromancer", () => gameData.includeNecromancer === true, setIncludeNecromancer],
+  ["lovers", "Lovers", () => gameData.includeLovers === true, setIncludeLovers]
+];
+const lobbySeen = new Set();
+let lobbyFirstDraw = true;
+function lightCandle(card) {
+  const fl = card.querySelector(".fl");
+  A(card, [{ opacity: 0, transform: "translateY(14px) scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: "cubic-bezier(.3,1.3,.5,1)" });
+  A(fl, [{ opacity: 0, transform: "scale(.1)", fill: "#fff6d0" }, { opacity: 1, transform: "scale(1.5)", fill: "#ffe08a" }, { opacity: 1, transform: "scale(1)", fill: "#f2b84b" }], { duration: 700, delay: 350 });
+}
 function renderLobby() {
   showScreen("screen-lobby");
-  document.getElementById("lobbyCode").textContent = gameCode;
+  showArt("lobbyArt", "lobby", gameCode);
   const players = gameData.players || {};
-  const list = document.getElementById("lobbyPlayerList");
-  const names = Object.values(players).map(p => p.name);
-  const count = names.length;
+  const entries = Object.entries(players);
+  const count = entries.length;
   document.getElementById("playerCount").textContent = count;
-  list.innerHTML = names.length
-    ? names.map(n => `<div class="player-row">${escapeHtml(n)}</div>`).join("")
-    : `<p class="small">No players yet.</p>`;
+  document.getElementById("lobbyHint").textContent = isNarrator ? "You're the narrator. Share the code with your friends." : "Waiting for the narrator to start…";
 
-  const suggestedMafia = getMafiaCount(count);
-  const mafiaCountInput = document.getElementById("mafiaCountInput");
-  const currentMafiaCount = gameData.mafiaCount !== undefined ? gameData.mafiaCount : suggestedMafia;
-
-  if (isNarrator) {
-    mafiaCountInput.disabled = false;
-    if (!mafiaCountTouched) {
-      // Keep auto-suggesting as players join/leave, and keep Firebase in sync with the suggestion
-      mafiaCountInput.value = suggestedMafia;
-      if (gameData.mafiaCount !== suggestedMafia) {
-        gameRef.update({ mafiaCount: suggestedMafia });
-      }
-    } else if (document.activeElement !== mafiaCountInput) {
-      // Don't clobber what they're mid-typing, but reflect the synced value otherwise
-      mafiaCountInput.value = currentMafiaCount;
-    }
-  } else {
-    mafiaCountInput.disabled = true;
-    mafiaCountInput.value = currentMafiaCount;
+  const list = document.getElementById("lobbyPlayerList");
+  const sig = entries.map(([id, p]) => id + ":" + p.name).join("|") + "|" + uid;
+  if (list.dataset.sig !== sig) {
+    list.dataset.sig = sig;
+    list.innerHTML = entries.map(([id, p]) => `<div class="g${id === uid ? " me" : ""}" data-id="${escapeHtml(id)}">${candleIcon(true)}<span class="n">${escapeHtml(p.name)}</span></div>`).join("")
+      + (count < 5 ? `<div class="empty">${count === 0 ? "No one yet. " : ""}${5 - count} more needed to start</div>` : "");
+    list.querySelectorAll(".g").forEach(g => {
+      if (lobbySeen.has(g.dataset.id)) return;
+      lobbySeen.add(g.dataset.id);
+      if (!lobbyFirstDraw) lightCandle(g);
+    });
+    lobbyFirstDraw = false;
   }
 
-  const includeDoctor = gameData.includeDoctor !== false;
-  const includeSheriff = gameData.includeSheriff !== false;
-  const includeBodyguard = gameData.includeBodyguard === true;
-  const includeLovers = gameData.includeLovers === true;
-  const includeNecromancer = gameData.includeNecromancer === true;
-  document.getElementById("doctorToggle").checked = includeDoctor;
-  document.getElementById("sheriffToggle").checked = includeSheriff;
-  document.getElementById("bodyguardToggle").checked = includeBodyguard;
-  document.getElementById("loversToggle").checked = includeLovers;
-  document.getElementById("necromancerToggle").checked = includeNecromancer;
-  document.getElementById("doctorToggle").disabled = !isNarrator;
-  document.getElementById("sheriffToggle").disabled = !isNarrator;
-  document.getElementById("bodyguardToggle").disabled = !isNarrator;
-  document.getElementById("loversToggle").disabled = !isNarrator;
-  document.getElementById("necromancerToggle").disabled = !isNarrator;
+  // Number of Mafia: auto-suggested from the player count until the narrator changes it
+  const suggestedMafia = getMafiaCount(count);
+  if (isNarrator && !mafiaCountTouched && gameData.mafiaCount !== suggestedMafia) gameRef.update({ mafiaCount: suggestedMafia });
+  const mafia = gameData.mafiaCount !== undefined ? gameData.mafiaCount : suggestedMafia;
+  document.getElementById("mafiaHats").innerHTML = Array.from({ length: Math.min(mafia, 8) }, () => fedoraSVG(30)).join("");
+  document.getElementById("mafiaCountLabel").textContent = mafia + " Mafia";
+  document.getElementById("mafiaMinus").disabled = !isNarrator || mafia <= 1;
+  document.getElementById("mafiaPlus").disabled = !isNarrator || mafia >= 6;
+  document.getElementById("castHint").textContent = isNarrator ? "tap to choose" : "the narrator chooses";
+  document.getElementById("roleCards").innerHTML = ROLE_CARDS.map(([k, label, on]) => {
+    const o = on();
+    return `<button class="rc ${o ? "on" : ""}" data-r="${k}" onclick="toggleRole('${k}')" ${isNarrator ? "" : "disabled"} aria-pressed="${o}"><span class="ic">${k === "lovers" ? LOVERS_ICON : ROLE_ICON[k]}</span>${label}<span class="st">${o ? "In play" : "Off"}</span></button>`;
+  }).join("");
 
   const suspenseMode = gameData.suspenseMode === true;
   document.getElementById("suspenseToggle").checked = suspenseMode;
   document.getElementById("suspenseToggle").disabled = !isNarrator;
+  document.getElementById("suspenseFxRow").style.display = suspenseMode ? "block" : "none";
+  document.getElementById("suspenseFxToggle").checked = gameData.suspenseFx !== false;
+  document.getElementById("suspenseFxToggle").disabled = !isNarrator;
 
   document.getElementById("narratorStartBox").style.display = isNarrator ? "block" : "none";
   document.getElementById("playerWaitBox").style.display = isNarrator ? "none" : "block";
   if (isNarrator) {
-    const roleSummary = `${currentMafiaCount} Mafia`
-      + (includeDoctor ? " + Doctor" : "")
-      + (includeSheriff ? " + Sheriff" : "")
-      + (includeBodyguard ? " + Bodyguard" : "")
-      + (includeNecromancer ? " + Necromancer" : "")
-      + (includeLovers ? " (+ 2 random Lovers)" : "");
+    const on = k => ROLE_CARDS.find(r => r[0] === k)[2]();
+    const roleSummary = `${mafia} Mafia`
+      + (on("doctor") ? " + Doctor" : "") + (on("sheriff") ? " + Sheriff" : "")
+      + (on("bodyguard") ? " + Bodyguard" : "") + (on("necromancer") ? " + Necromancer" : "")
+      + (on("lovers") ? " (+ 2 secret Lovers)" : "");
     document.getElementById("lobbyWarning").textContent = count < 5
-      ? `You have ${count} players. Minimum is 5.`
-      : `${count} players ready — ${roleSummary} will be assigned (15 players max).`;
+      ? `You have ${count} player${count === 1 ? "" : "s"}. You need at least 5 to start.`
+      : `${count} players ready: ${roleSummary} will be dealt out (15 players max).`;
+    document.getElementById("startBtn").disabled = count < 5;
   }
+}
+
+function stepMafia(d) {
+  if (!isNarrator) return;
+  mafiaCountTouched = true;
+  const cur = gameData.mafiaCount !== undefined ? gameData.mafiaCount : getMafiaCount(Object.keys(gameData.players || {}).length);
+  const next = Math.max(1, Math.min(6, cur + d));
+  if (next !== cur) gameRef.update({ mafiaCount: next });
+}
+function toggleRole(k) {
+  if (!isNarrator) return;
+  const r = ROLE_CARDS.find(x => x[0] === k);
+  const btn = document.querySelector(`.rc[data-r="${k}"]`);
+  if (btn) A(btn, [{ transform: "scale(.9)" }, { transform: "scale(1.06)" }, { transform: "none" }], { duration: 350, fill: "none" });
+  r[3](!r[2]());
 }
 
 function onMafiaCountInput() {
@@ -812,6 +1422,11 @@ function setIncludeLovers(checked) {
 function setIncludeNecromancer(checked) {
   if (!isNarrator) return;
   gameRef.update({ includeNecromancer: checked });
+}
+
+function setSuspenseFx(checked) {
+  if (!isNarrator) return;
+  gameRef.update({ suspenseFx: checked });
 }
 
 function setSuspenseMode(checked) {
@@ -882,6 +1497,8 @@ function startGame() {
   updates["round"] = 1;
   const roleNote = `${mafiaNum} Mafia` + singleSlotRoles.map(r => " + " + ROLE_INFO[r].label).join("");
   pushLog(updates, `Round 1 begins. ${roleNote} assigned among ${uids.length} players.${loverNote} Night falls...`);
+  const cast = [`${mafiaNum} Mafia`].concat(singleSlotRoles.map(r => ROLE_INFO[r].label)).join(" · ");
+  addFx(updates, "night", 1, [{ t: "casefile", code: gameCode, count: uids.length, cast, lovers: includeLovers }, { t: "night", round: 1 }], false);
 
   db.ref("secrets/" + gameCode).update(secretUpdates).then(() => gameRef.update(updates));
 }
@@ -906,6 +1523,8 @@ function renderPlayerFlow() {
         : " You are the only Mafia.";
     }
     document.getElementById("roleDescDisplay").textContent = desc;
+    document.getElementById("roleIcon").innerHTML = ROLE_ICON[myRole] || "";
+    if (!document.getElementById("screen-role").classList.contains("active")) resetPeek("rolePeek", "roleOkBtn");
     showScreen("screen-role");
     return;
   }
@@ -914,6 +1533,9 @@ function renderPlayerFlow() {
   if (!loverRevealAcked && secretsData.lovers && (secretsData.lovers.a === uid || secretsData.lovers.b === uid)) {
     const partnerName = secretsData.lovers.a === uid ? secretsData.lovers.bName : secretsData.lovers.aName;
     document.getElementById("loverRevealText").textContent = "You are in love with " + partnerName + "!";
+    document.getElementById("loverCandles").innerHTML = [me.name, partnerName].map(n =>
+      `<div style="text-align:center"><svg viewBox="0 0 40 70" width="26" style="margin:0 auto"><rect x="12" y="30" width="16" height="40" fill="#fffaf0" stroke="#c9b78f"/><path d="M20 4 C 27 16 27 24 20 28 C 13 24 13 16 20 4 Z" fill="#f2b84b"/></svg><div class="small" style="margin-top:4px">${escapeHtml(n)}</div></div>`).join(heartSVG("#c2334a"));
+    if (!document.getElementById("screen-lover-reveal").classList.contains("active")) resetPeek("loverPeek", "loverOkBtn");
     showScreen("screen-lover-reveal");
     return;
   }
@@ -921,13 +1543,15 @@ function renderPlayerFlow() {
   if (myRole === "sheriff" && gameData.status !== "night") {
     const round = gameData.round;
     const nightNode = (secretsData.night || {})[round] || {};
-    if (nightNode.sheriffResult && sheriffResultAckedRound < round) {
+    if (nightNode.sheriffResult && sheriffResultAckedRound < round && !fxBusy) {
+      if (!document.getElementById("screen-sheriff-result").classList.contains("active")) resetPeek("sheriffPeek", "sheriffOkBtn");
       showScreen("screen-sheriff-result");
       const r = nightNode.sheriffResult;
       document.getElementById("sheriffResultText").textContent = r.isMafia
         ? `${r.targetName} is MAFIA!`
         : `${r.targetName} is not Mafia.`;
       document.getElementById("sheriffResultText").className = "role-name " + (r.isMafia ? "mafia" : "civilian");
+      document.getElementById("sheriffResultText").style.color = r.isMafia ? "#c0262e" : "#2f7a4b";
       return;
     }
   }
@@ -937,6 +1561,20 @@ function renderPlayerFlow() {
       && secretsData.necromancerQuestion.askerUid === uid
       && typeof secretsData.necromancerQuestion.answer === "boolean" && !necromancerAnswerAcked) {
     const q = secretsData.necromancerQuestion;
+    if (!document.getElementById("screen-necromancer-result").classList.contains("active")) {
+      resetPeek("necroPeek", "necroOkBtn");
+      const peek = document.getElementById("necroPeek");
+      peek.onopen = () => {
+        const b = document.getElementById("necroBoard");
+        b.innerHTML = boardSVG.replace("top:14%", "top:2%").replace("top:30%", "top:20%");
+        const pl = b.querySelector(".pl"), ans = document.getElementById("necromancerResultAnswer");
+        ans.style.visibility = reduceMotion ? "visible" : "hidden";
+        const end = q.answer ? "translate(-62px,-44px)" : "translate(60px,-44px)";
+        const a = A(pl, [{ transform: "translate(0,0)" }, { transform: "translate(30px,6px)" }, { transform: "translate(-36px,-4px)" }, { transform: end }], { duration: 1500, easing: "ease-in-out" });
+        if (a) a.onfinish = () => { ans.style.visibility = "visible"; };
+        else pl.style.transform = end;
+      };
+    }
     showScreen("screen-necromancer-result");
     document.getElementById("necromancerResultTarget").textContent = q.targetName;
     document.getElementById("necromancerResultQuestion").textContent = q.question;
@@ -949,11 +1587,13 @@ function renderPlayerFlow() {
     const q = secretsData.necromancerQuestion;
     if (q && q.targetUid === uid && typeof q.answer !== "boolean") {
       showScreen("screen-necromancer-answer");
+      showArt("necroDeadArt", "necroDead", q.question);
       document.getElementById("necromancerAskerLabel").textContent = "A voice reaches you from the world of the living...";
       document.getElementById("necromancerQuestionText").textContent = q.question;
       return;
     }
     showScreen("screen-waiting");
+    showArt("waitArt", "ghost");
     document.getElementById("waitingText").textContent = "You have been eliminated. You can keep watching the game.";
     renderPublicLog("publicLogBoxWaiting");
     return;
@@ -981,6 +1621,8 @@ function renderPlayerFlow() {
         && secretsData.necromancerQuestion.askerUid === uid
         && typeof secretsData.necromancerQuestion.answer !== "boolean") {
       showScreen("screen-necromancer-waiting");
+      const nq = secretsData.necromancerQuestion;
+      showArt("necroWaitArt", "necroAsk", nq.question, nq.targetName);
       return;
     }
 
@@ -988,16 +1630,31 @@ function renderPlayerFlow() {
       const alreadyChosen = nightNode[myRole + "Target"];
       if (alreadyChosen) {
         showScreen("screen-waiting");
+        const tName = (gameData.players[alreadyChosen] || {}).name || "?";
+        if (myRole === "doctor") {
+          if (alreadyChosen === uid) showArt("waitArt", "doctorSelf");
+          else showArt("waitArt", "doctor", tName);
+        } else {
+          showArt("waitArt", "sheriff", tName);
+        }
         document.getElementById("waitingText").textContent = "Choice submitted. Waiting for the narrator...";
+        renderPublicLog("publicLogBoxWaiting");
         return;
       }
       renderNightAction(myRole);
     } else {
       showScreen("screen-waiting");
+      if (myRole === "bodyguard" && round === 1 && secretsData.bodyguardAssignment) {
+        showArt("waitArt", "oath", secretsData.bodyguardAssignment.targetName);
+      } else {
+        showArt("waitArt", "night", "Some players are making their choices");
+      }
       document.getElementById("waitingText").textContent = "It's nighttime. Some players are making their choices.";
+      renderPublicLog("publicLogBoxWaiting");
     }
   } else if (gameData.status === "day") {
     showScreen("screen-day");
+    showArt("dayArt", "day");
     renderDayLog();
     document.getElementById("dayPlayerWaitBox").style.display = "block";
   } else if (gameData.status === "day-vote") {
@@ -1005,7 +1662,9 @@ function renderPlayerFlow() {
     const votes = (gameData.votes || {})[round] || {};
     if (votes[uid]) {
       showScreen("screen-waiting");
+      showArt("waitArt", "day");
       document.getElementById("waitingText").textContent = "Vote submitted. Waiting for others...";
+      renderPublicLog("publicLogBoxWaiting");
     } else {
       renderVoteScreen();
     }
@@ -1061,12 +1720,20 @@ function submitNightAction(role, targetUid, targetName) {
   db.ref("secrets/" + gameCode).update(updates).catch(e => alert("Could not submit action: " + e.message));
 }
 
+function mafiaNames() {
+  const team = secretsData.mafiaTeam || {};
+  const players = gameData.players || {};
+  return Object.keys(team).filter(id => players[id] && players[id].alive).map(id => id === uid ? "You" : team[id]);
+}
+
 // ---------- MAFIA CONSENSUS FLOW ----------
 function renderMafiaNightFlow(nightNode, round) {
   // A target has already been unanimously agreed and locked in for this round
   if (nightNode.mafiaTarget) {
     showScreen("screen-waiting");
+    showArt("waitArt", "contract", nightNode.mafiaTargetName || "", mafiaNames());
     document.getElementById("waitingText").textContent = "Target locked in: " + (nightNode.mafiaTargetName || "") + ". Waiting for the narrator...";
+    renderPublicLog("publicLogBoxWaiting");
     return;
   }
 
@@ -1099,7 +1766,9 @@ function renderMafiaNightFlow(nightNode, round) {
   if (allVoted) {
     finalizeMafiaTarget(round, proposal);
     showScreen("screen-waiting");
+    showArt("waitArt", "contract", proposal.targetName, mafiaNames());
     document.getElementById("waitingText").textContent = "All Mafia agreed on " + proposal.targetName + ". Waiting for the narrator...";
+    renderPublicLog("publicLogBoxWaiting");
     return;
   }
 
@@ -1107,6 +1776,8 @@ function renderMafiaNightFlow(nightNode, round) {
     renderMafiaVoteScreen(proposal, votes, mafiaUids);
   } else {
     showScreen("screen-waiting");
+    showArt("waitArt", "night", "Waiting on the rest of the family");
+    renderPublicLog("publicLogBoxWaiting");
     const respondedCount = Object.keys(votes).length;
     document.getElementById("waitingText").textContent = `Waiting on the rest of the Mafia (${respondedCount}/${mafiaUids.length} responded)...`;
   }
@@ -1303,6 +1974,7 @@ function submitNecromancerQuestion() {
 function skipNecromancerTonight() {
   necromancerSelectedTarget = null;
   showScreen("screen-waiting");
+  showArt("waitArt", "night", "Some players are making their choices");
   document.getElementById("waitingText").textContent = "It's nighttime. Some players are making their choices.";
 }
 
@@ -1327,138 +1999,269 @@ function acknowledgeNecromancerResult() {
 }
 
 // ---------- NARRATOR DASHBOARD ----------
-function renderNarratorDashboard() {
-  showScreen("screen-narrator");
+// Built so a first-time narrator always knows what's happening, what to say and what to press.
+const pick = (arr, n) => arr[((n || 0) % arr.length + arr.length) % arr.length];
+const LINES = {
+  night: ["Night falls on the town. Everyone, keep your eyes on your own phone… the Mafia are choosing their next victim.",
+    "The streetlights flicker out. Somewhere in this room, the Mafia are making plans. Eyes on your own phone.",
+    "Another night settles over the town. Lock your doors… and keep your eyes on your own screen."],
+  kill: ["The town wakes to a scream. {X} was found dead at dawn.", "Not everyone made it through the night. {X}'s candle has gone out.", "A body in the alley. {X} won't be joining us this morning."],
+  save: ["A shadow crept to {X}'s door last night. A knife was raised… but someone got there first. Everyone is still breathing.",
+    "{X} had a visitor last night, and a very lucky escape. Nobody died.", "The Mafia came for {X}… and left empty-handed. Someone was watching over them."],
+  guard: ["The Mafia came for {T} last night, but {B} stepped in the way. {B} is dead. {T} lives.", "{B} threw themselves in front of {T} last night. {T} survived. {B} did not."],
+  quiet: ["A quiet night. Nobody came knocking."],
+  heart: ["And as {D} falls, {L} clutches their heart. Two candles shared one wick: {L} is gone too.", "{L} can't bear a world without {D}. Their candle flickers… and goes out."],
+  seance: ["A cold wind blew through town last night. Someone spoke with the dead…", "Before we begin… a candle burned blue last night. The dead were not left in peace."],
+  vote: ["The town has spoken. {X}, you're out.", "By {N} votes, the town sends {X} away.", "{X}, the town has decided. Your time here is done."],
+  tie: ["The votes are split right down the middle. Nobody leaves today.", "No agreement. Everyone lives… for now."],
+  town: ["And with that, the last of the Mafia is gone. The town wins!"],
+  mafia: ["And with that, the Mafia outnumber the town. The family runs this place now. The Mafia win!"],
+  lovers: ["Against all odds, {A} and {B} made it through together. The lovers win too!"],
+  discuss: ["The sun is up. Someone in this room is lying. Who do you trust?", "Talk it out. Who's been acting strange?", "Accusations, alibis, lies… you have a few minutes. Then we vote."]
+};
+const fill = (t, o) => t.replace(/\{(\w)\}/g, (_, k) => o[k] != null ? o[k] : "");
+const NAR_RIB = [["Night", `<svg viewBox="0 0 24 24" width="18"><path d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z" fill="currentColor"/></svg>`],
+  ["Morning", `<svg viewBox="0 0 24 24" width="18"><circle cx="12" cy="16" r="6" fill="currentColor"/><rect x="2" y="17" width="20" height="5" fill="#1b161c"/><path d="M12 2v4M4 8l2 2M20 8l-2 2" stroke="currentColor" stroke-width="2"/></svg>`],
+  ["Discuss", `<svg viewBox="0 0 24 24" width="18"><path d="M3 4h13v9H8l-4 4v-4H3z M18 8h3v9h-1v3l-3-3h-6v-2" fill="currentColor"/></svg>`],
+  ["Vote", `<svg viewBox="0 0 24 24" width="18"><rect x="3" y="11" width="18" height="10" rx="2" fill="currentColor"/><rect x="8" y="3" width="8" height="10" fill="currentColor" opacity=".7"/></svg>`]];
+const roleIconSmall = r => r === "lovers" ? LOVERS_ICON : (ROLE_ICON[r] || "");
+let narArmed = null, narArmTimer = null;
+
+function narPhase() {
+  const st = gameData.status, r = gameData.round, fx = gameData.fx;
+  if (st === "night") return "night";
+  if (st === "day-vote") return "vote";
+  if (gameData.voteResolvedForRound === r) return "result";
+  return (fx && fx.wait && fx.status === st && fx.round === r) ? "morning" : "discuss";
+}
+// The fx record for the current state, if it belongs to it (holds what happened, for the recap).
+function narFx() {
+  const fx = gameData.fx;
+  return (fx && fx.status === gameData.status && fx.round === gameData.round) ? fx : null;
+}
+function holderOf(role) {
+  const roles = secretsData.roles || {};
+  return Object.keys(roles).find(id => roles[id] === role && gameData.players[id]);
+}
+const pname = id => (gameData.players[id] || {}).name || "?";
+const em = s => `<em>${escapeHtml(s)}</em>`;
+const bb = s => `<b>${escapeHtml(s)}</b>`;
+
+// What really happened (narrator only), the line to read out, and any warnings.
+function narStory(steps, kind) {
+  const round = gameData.round;
+  const nightNode = (secretsData.night || {})[round] || {};
+  const roles = secretsData.roles || {};
+  const secret = [], say = [], tips = [];
+  const has = t => steps.find(s => s.t === t);
+  if (kind === "night") {
+    const se = has("seance"), q = secretsData.necromancerQuestion;
+    if (se) {
+      say.push(pick(LINES.seance, round));
+      if (q) secret.push(`${bb(q.askerName)} (Necromancer) asked ${bb(q.targetName)}: “${escapeHtml(q.question)}” ${typeof q.answer === "boolean" ? `They answered ${bb(q.answer ? "YES" : "NO")}.` : "No answer yet."}`);
+      tips.push("Don't say who the Necromancer asked, or what they were told.");
+    }
+    const sv = has("save"), gd = has("guard"), kl = has("kill");
+    const docId = holderOf("doctor");
+    if (sv) {
+      const self = nightNode.doctorTarget && nightNode.doctorTarget === docId;
+      secret.push(`The Mafia went for ${bb(sv.name)}. ${docId ? bb(pname(docId)) + " (Doctor)" : "The Doctor"} protected ${self ? "themselves" : escapeHtml(sv.name)}, so ${bb("nobody died")}.`);
+      say.push(fill(pick(LINES.save, round), { X: sv.name }));
+      tips.push(`Don't say who the Doctor is${self ? ", or that the Doctor protected themselves" : ""}.`);
+    } else if (gd) {
+      secret.push(`The Mafia went for ${bb(gd.target)}. ${bb(gd.bg)} (Bodyguard) took the hit and ${bb("died instead")}.`);
+      say.push(fill(pick(LINES.guard, round), { T: gd.target, B: gd.bg }));
+    } else if (kl) {
+      const mafia = Object.keys(roles).filter(id => roles[id] === "mafia").map(pname);
+      secret.push(`The Mafia (${escapeHtml(mafia.join(", "))}) killed ${bb(kl.name)}.${nightNode.doctorTargetName ? ` The Doctor was protecting ${escapeHtml(nightNode.doctorTarget === docId ? "themselves" : nightNode.doctorTargetName)} instead.` : ""}`);
+      say.push(fill(pick(LINES.kill, round), { X: kl.name }));
+      tips.push(`Don't reveal ${escapeHtml(kl.name)}'s role, unless you choose to with their card below.`);
+    } else {
+      secret.push("The Mafia had no one left to act, so nobody died.");
+      say.push(pick(LINES.quiet, round));
+    }
+    if (nightNode.sheriffResult) {
+      const sh = holderOf("sheriff");
+      secret.push(`${sh ? bb(pname(sh)) + " (Sheriff)" : "The Sheriff"} learned that ${escapeHtml(nightNode.sheriffResult.targetName)} ${bb(nightNode.sheriffResult.isMafia ? "is Mafia" : "is not Mafia")}. Only they can see that.`);
+      tips.push("Don't hint at what the Sheriff learned.");
+    }
+  } else {
+    const v = has("vote");
+    if (v) {
+      const vid = Object.keys(gameData.players).find(id => gameData.players[id].name === v.name);
+      const role = vid && roles[vid] ? ROLE_INFO[roles[vid]].label : "?";
+      secret.push(`${bb(v.name)} was voted out with ${v.votes} vote${v.votes === 1 ? "" : "s"}. They were ${/^[aeiou]/i.test(role) ? "an" : "a"} ${bb(role)}.`);
+      say.push(fill(pick(LINES.vote, round), { X: v.name, N: v.votes }));
+      tips.push("Their role stays secret unless you reveal it with their card below.");
+    } else if (has("tie")) {
+      secret.push("The vote was tied, so nobody was eliminated.");
+      say.push(pick(LINES.tie, round));
+    }
+  }
+  const h = has("heart");
+  if (h) {
+    secret.push(`${bb(h.dead)} and ${bb(h.lover)} were the secret Lovers, so ${bb(h.lover)} died of heartbreak.`);
+    say.push(fill(pick(LINES.heart, round), { D: h.dead, L: h.lover }));
+  }
+  if (has("town")) { secret.push(`That ends the game: ${bb("the town wins")}.`); say.push(LINES.town[0]); }
+  if (has("mafia")) { secret.push(`That ends the game: ${bb("the Mafia win")}.`); say.push(LINES.mafia[0]); }
+  const lv = has("lovers");
+  if (lv) { secret.push(`${bb(lv.a)} and ${bb(lv.b)} survived together, so the Lovers win too.`); say.push(fill(LINES.lovers[0], { A: lv.a, B: lv.b })); }
+  return `<div class="secret"><span class="k">ONLY YOU CAN SEE THIS · </span>${secret.map(x => `<div>${x}</div>`).join("")}</div>`
+    + `<div class="say"><span class="k">READ ALOUD</span>“${escapeHtml(say.join(" "))}”</div>`
+    + tips.map(t => `<p class="tip"><b>Careful:</b> ${t}</p>`).join("");
+}
+
+function narChoices() {
+  const round = gameData.round;
+  const nightNode = (secretsData.night || {})[round] || {};
   const players = gameData.players || {};
   const roles = secretsData.roles || {};
-  const status = gameData.status;
-  const round = gameData.round;
+  const rows = [], waiting = [];
+  const done = `<span class="pill done">Done</span>`, wait = `<span class="pill wait"><span class="dots">Choosing</span></span>`;
+  const off = t => `<span class="pill off">${t}</span>`;
+  const row = (role, who, text, state) => `<div class="act"><div class="ic">${roleIconSmall(role)}</div><div class="t"><b>${ROLE_INFO[role].label} · ${escapeHtml(who)}</b><small>${text}</small></div>${state}</div>`;
+  const aliveHolder = role => Object.keys(roles).find(id => roles[id] === role && players[id] && players[id].alive);
+  const anyHolder = role => Object.keys(roles).find(id => roles[id] === role && players[id]);
 
-  document.getElementById("narratorPhasePill").textContent =
-    status === "night" ? `Round ${round} — Night` :
-    status === "day" ? `Round ${round} — Day` :
-    status === "day-vote" ? `Round ${round} — Voting` : status;
-
-  const listEl = document.getElementById("narratorPlayerList");
-  listEl.innerHTML = Object.entries(players).map(([pid, p]) => {
-    const roleLabel = roles[pid] ? ROLE_INFO[roles[pid]].label : "-";
-    return `<div class="player-row">
-      <span>${escapeHtml(p.name)}</span>
-      <span>
-        <span class="tag">${roleLabel}</span>
-        <span class="tag ${p.alive ? "" : "dead"}">${p.alive ? "alive" : "dead"}</span>
-      </span>
-    </div>`;
-  }).join("") || `<p class="small">No players.</p>`;
-
-  const votingDoneThisRound = gameData.voteResolvedForRound === round;
-  document.getElementById("narratorNightBox").style.display = status === "night" ? "block" : "none";
-  document.getElementById("narratorDayBox").style.display = (status === "day" && !votingDoneThisRound) ? "block" : "none";
-  document.getElementById("narratorVoteBox").style.display = status === "day-vote" ? "block" : "none";
-  document.getElementById("narratorAdvanceBox").style.display = (status === "day" && votingDoneThisRound) ? "block" : "none";
-
-  if (status === "night") {
-    const nightNode = (secretsData.night || {})[round] || {};
-    const mafiaUids = getAliveMafiaUids();
-    const mafiaNeeded = mafiaUids.length > 0;
-
-    let mafiaStatusHtml;
-    if (!mafiaNeeded) {
-      mafiaStatusHtml = `<div class="log-entry"><strong>Mafia:</strong> <span class="small">all deceased, no action needed</span></div>`;
-    } else if (nightNode.mafiaTargetName) {
-      mafiaStatusHtml = `<div class="log-entry"><strong>Mafia:</strong> Agreed on ${escapeHtml(nightNode.mafiaTargetName)}</div>`;
-    } else if (nightNode.mafiaProposal) {
-      const votes = nightNode.mafiaProposal.votes || {};
-      const yesCount = mafiaUids.filter(id => votes[id] === true).length;
-      const hasNo = Object.values(votes).includes(false);
-      mafiaStatusHtml = `<div class="log-entry"><strong>Mafia:</strong> Proposing ${escapeHtml(nightNode.mafiaProposal.targetName)} (${yesCount}/${mafiaUids.length} agreed)${hasNo ? " — rejected, choosing again" : ""}</div>`;
-    } else {
-      mafiaStatusHtml = `<div class="log-entry"><strong>Mafia:</strong> <span class="small">waiting for a proposal...</span></div>`;
+  const mafiaIds = getAliveMafiaUids();
+  if (mafiaIds.length) {
+    const who = mafiaIds.map(pname).join(", ");
+    const p = nightNode.mafiaProposal;
+    if (nightNode.mafiaTarget) rows.push(row("mafia", who, `Agreed to kill ${em(nightNode.mafiaTargetName || pname(nightNode.mafiaTarget))}`, done));
+    else {
+      waiting.push("the Mafia");
+      if (p) {
+        const votes = p.votes || {};
+        const yes = mafiaIds.filter(id => votes[id] === true).length;
+        const no = Object.values(votes).includes(false);
+        rows.push(row("mafia", who, no ? `Couldn't agree on ${em(p.targetName)}, choosing again` : `${escapeHtml(p.proposedByName)} wants ${em(p.targetName)} · ${yes} of ${mafiaIds.length} agree`, wait));
+      } else rows.push(row("mafia", who, "Choosing a target", wait));
     }
-
-    const otherRows = ["doctor", "sheriff"].map(role => {
-      const included = role === "doctor" ? gameData.includeDoctor !== false : gameData.includeSheriff !== false;
-      if (!included) {
-        return `<div class="log-entry"><strong>${ROLE_INFO[role].label}:</strong> <span class="small">not in this game</span></div>`;
-      }
-      const name = nightNode[role + "TargetName"];
-      if (!isRoleActionNeeded(role)) {
-        return `<div class="log-entry"><strong>${ROLE_INFO[role].label}:</strong> <span class="small">deceased, no action needed</span></div>`;
-      }
-      return `<div class="log-entry"><strong>${ROLE_INFO[role].label}:</strong> ${name ? escapeHtml(name) : "<span class='small'>waiting...</span>"}</div>`;
-    }).join("");
-
-    document.getElementById("narratorNightInfo").innerHTML = mafiaStatusHtml + otherRows;
-
-    const mafiaOk = !mafiaNeeded || !!nightNode.mafiaTarget;
-    const doctorOk = !isRoleActionNeeded("doctor") || !!nightNode.doctorTarget;
-    const sheriffOk = !isRoleActionNeeded("sheriff") || !!nightNode.sheriffTarget;
-    const bodyguardOk = !(gameData.includeBodyguard === true && round === 1) || !!secretsData.bodyguardAssignment;
-    document.getElementById("resolveNightBtn").disabled = !(mafiaOk && doctorOk && sheriffOk && bodyguardOk);
   }
-
-  // Bodyguard — always visible to the narrator once enabled, since it's a one-time assignment
+  [["doctor", gameData.includeDoctor !== false, "protect", "Protecting"], ["sheriff", gameData.includeSheriff !== false, "investigate", "Investigating"]].forEach(([role, inc, verb, ing]) => {
+    if (!inc) return;
+    const id = anyHolder(role); if (!id) return;
+    if (!players[id].alive) { rows.push(row(role, pname(id), "Dead, so no choice tonight", off("Dead"))); return; }
+    const t = nightNode[role + "Target"];
+    if (t) {
+      let text = `${ing} ${t === id ? em("themselves") : em(pname(t))}`;
+      if (role === "sheriff" && nightNode.sheriffResult) text += `: ${em(nightNode.sheriffResult.isMafia ? "is Mafia" : "is not Mafia")}`;
+      rows.push(row(role, pname(id), text, done));
+    } else { waiting.push(`${pname(id)} (${ROLE_INFO[role].label})`); rows.push(row(role, pname(id), `Choosing who to ${verb}`, wait)); }
+  });
   if (gameData.includeBodyguard === true) {
-    document.getElementById("narratorBodyguardBox").style.display = "block";
-    if (secretsData.bodyguardAssignment) {
-      document.getElementById("narratorBodyguardInfo").innerHTML =
-        `<div class="log-entry">Protecting: ${escapeHtml(secretsData.bodyguardAssignment.targetName)}</div>`;
-    } else {
-      document.getElementById("narratorBodyguardInfo").innerHTML = `<p class="small">Hasn't chosen yet.</p>`;
+    const id = anyHolder("bodyguard"), a = secretsData.bodyguardAssignment;
+    if (id) {
+      if (!players[id].alive) rows.push(row("bodyguard", pname(id), "Dead", off("Dead")));
+      else if (round === 1) {
+        if (a) rows.push(row("bodyguard", pname(id), `Will protect ${em(a.targetName)} for the whole game`, done));
+        else { waiting.push(`${pname(id)} (Bodyguard)`); rows.push(row("bodyguard", pname(id), "Choosing who to protect for the whole game", wait)); }
+      } else rows.push(row("bodyguard", pname(id), a ? `Still protecting ${em(a.targetName)} (chosen on night 1)` : "Didn't choose anyone", off("Set")));
     }
-  } else {
-    document.getElementById("narratorBodyguardBox").style.display = "none";
   }
-
-  // Lovers — always visible to the narrator once Lovers Mode is enabled (assigned instantly at game start)
-  if (gameData.includeLovers === true) {
-    document.getElementById("narratorLoversBox").style.display = "block";
-    if (secretsData.lovers) {
-      document.getElementById("narratorLoversInfo").innerHTML =
-        `<div class="log-entry">${escapeHtml(secretsData.lovers.aName)} \u2764 ${escapeHtml(secretsData.lovers.bName)}</div>`;
-    } else {
-      document.getElementById("narratorLoversInfo").innerHTML = `<p class="small">Setting up...</p>`;
-    }
-  } else {
-    document.getElementById("narratorLoversBox").style.display = "none";
-  }
-
-  // Necromancer — always visible to the narrator once enabled
   if (gameData.includeNecromancer === true) {
-    document.getElementById("narratorNecromancerBox").style.display = "block";
-    const q = secretsData.necromancerQuestion;
-    if (!q) {
-      document.getElementById("narratorNecromancerInfo").innerHTML = `<p class="small">Power not used yet.</p>`;
-    } else if (typeof q.answer !== "boolean") {
-      document.getElementById("narratorNecromancerInfo").innerHTML =
-        `<div class="log-entry">${escapeHtml(q.askerName)} asked ${escapeHtml(q.targetName)}: "${escapeHtml(q.question)}" — <span class="small">waiting for answer</span></div>`;
-    } else {
-      document.getElementById("narratorNecromancerInfo").innerHTML =
-        `<div class="log-entry">${escapeHtml(q.askerName)} asked ${escapeHtml(q.targetName)}: "${escapeHtml(q.question)}" — answered <strong>${q.answer ? "YES" : "NO"}</strong></div>`;
+    const id = anyHolder("necromancer"), q = secretsData.necromancerQuestion;
+    if (id) {
+      const askedTonight = Object.values(gameData.log || {}).some(e => e.round === round && typeof e.text === "string" && e.text.indexOf("The Necromancer has reached out") === 0);
+      if (q && askedTonight) rows.push(row("necromancer", pname(id), `Asked ${em(q.targetName)}: “${escapeHtml(q.question)}”${typeof q.answer === "boolean" ? ` · answered ${em(q.answer ? "YES" : "NO")}` : " · waiting for an answer"}`, typeof q.answer === "boolean" ? done : `<span class="pill wait">Asking</span>`));
+      else if (q) rows.push(row("necromancer", pname(id), "Already used their one question", off("Used")));
+      else if (!players[id].alive) rows.push(row("necromancer", pname(id), "Dead", off("Dead")));
+      else if (!Object.values(players).some(p => !p.alive)) rows.push(row("necromancer", pname(id), "Can't ask anyone yet, nobody has died", off("Skip")));
+      else rows.push(row("necromancer", pname(id), "May ask a dead player one question (optional, once per game)", off("Optional")));
     }
-  } else {
-    document.getElementById("narratorNecromancerBox").style.display = "none";
   }
+  return { html: rows.join(""), waiting, total: rows.length };
+}
 
-  if (status === "day") {
-    document.getElementById("narratorDayInfo").innerHTML = buildDayLogHtml(round);
-    // reveal buttons for anyone who died this round and isn't yet revealed
-    const revealHtml = Object.entries(players)
-      .filter(([pid, p]) => !p.alive && !p.revealed)
-      .map(([pid, p]) => `<button class="secondary" onclick="revealRole('${pid}')">Reveal ${escapeHtml(p.name)}'s role</button>`)
-      .join("");
-    document.getElementById("narratorDayInfo").innerHTML += revealHtml;
-  }
+function narTown() {
+  const players = gameData.players || {};
+  const roles = secretsData.roles || {};
+  const lovers = secretsData.lovers;
+  const bgT = secretsData.bodyguardAssignment && secretsData.bodyguardAssignment.targetUid;
+  const entries = Object.entries(players);
+  const alive = entries.filter(([, p]) => p.alive).length;
+  const cards = entries.map(([id, p]) => {
+    const r = roles[id], dead = !p.alive;
+    const mk = (lovers && (lovers.a === id || lovers.b === id) ? `<i title="Secret Lovers">${heartSVG().replace('width="40" height="36"', 'width="11" height="10"')}</i>` : "")
+      + (bgT === id ? `<i title="Bodyguard's person"><svg viewBox="0 0 60 70" width="10"><path d="M30 2 L56 12 V34 C56 52 44 62 30 68 C16 62 4 52 4 34 V12 Z" fill="#c9a54a"/></svg></i>` : "");
+    const rev = dead ? `<span class="reveal">${p.revealed ? "Role revealed to all" : narArmed === id ? "Tap again to reveal to everyone" : "Tap to reveal their role"}</span>` : "";
+    return `<button class="pc ${dead ? "dead" : ""} ${narArmed === id ? "arm" : ""}" ${dead && !p.revealed ? `onclick="narTapPlayer('${escapeHtml(id)}')"` : "tabindex='-1'"}>${candleIcon(!dead)}<span style="min-width:0"><span class="nm">${escapeHtml(p.name)}</span><span class="rl"><span class="mi">${r ? ROLE_ICON[r] : ""}</span>${r ? ROLE_INFO[r].label : "…"}</span>${rev}</span>${mk ? `<span class="mk">${mk}</span>` : ""}</button>`;
+  }).join("");
+  return `<h2 style="margin:0 0 10px">The town <span class="cnt" style="float:right;font:700 12px 'Josefin Sans',sans-serif;color:var(--muted);margin-top:4px">${alive} alive</span></h2><div class="townb">${cards}</div>
+    <div class="legend"><span>${candleIcon(true)} alive</span><span>${candleIcon(false)} dead</span>${lovers ? `<span>${heartSVG().replace('width="40" height="36"', 'width="12" height="11"')} secret Lovers</span>` : ""}${gameData.includeBodyguard === true ? `<span><svg viewBox="0 0 60 70" width="11"><path d="M30 2 L56 12 V34 C56 52 44 62 30 68 C16 62 4 52 4 34 V12 Z" fill="#c9a54a"/></svg> Bodyguard's person</span>` : ""}</div>`;
+}
+function narTapPlayer(id) {
+  if (narArmed === id) { narArmed = null; clearTimeout(narArmTimer); revealRole(id); return; }
+  narArmed = id; clearTimeout(narArmTimer);
+  narArmTimer = setTimeout(() => { narArmed = null; render(); }, 4000);
+  render();
+}
 
-  if (status === "day-vote") {
+function renderNarratorDashboard() {
+  showScreen("screen-narrator");
+  const round = gameData.round, phase = narPhase(), suspense = gameData.suspenseMode === true;
+  const players = gameData.players || {};
+  const fx = narFx();
+  const ribIdx = { night: 0, morning: 1, discuss: 2, vote: 3, result: 3 }[phase];
+  const head = {
+    night: ["night", `Night ${round}`, `Round ${round}`], morning: ["dawn", "Morning", `Round ${round}`],
+    discuss: ["day", `Day ${round}`, "Discussion"], vote: ["day", `Day ${round}`, "Voting"], result: ["dawn", `Day ${round}`, "Vote result"]
+  }[phase];
+  setArt("narHdr", phase + round, `<div class="sky ${head[0]}"></div>${head[0] === "night" ? starsHTML(14) + `<div class="moon"></div>` : `<div class="sun" style="top:${head[0] === "dawn" ? 50 : 12}%"></div>`}${townSVG(head[0] === "night", head[0] === "night" ? null : "#2a2230")}
+    <div class="ph"><small>${escapeHtml(head[2])} · you're the narrator</small><b>${escapeHtml(head[1])}</b></div><div class="room">${escapeHtml(gameCode)}</div>`);
+  document.getElementById("narRib").innerHTML = NAR_RIB.map(([n, ic], i) => `<div class="${i === ribIdx ? "now" : i < ribIdx ? "done" : ""}">${ic}${n}</div>`).join("");
+
+  const now = document.getElementById("narNow");
+  const choicesEl = document.getElementById("narChoices"), tallyEl = document.getElementById("narTally");
+  choicesEl.style.display = "none"; tallyEl.style.display = "none";
+  let html = `<div class="k">Now</div>`;
+
+  if (phase === "night") {
+    const c = narChoices();
+    choicesEl.style.display = "block";
+    choicesEl.innerHTML = `<h2 style="margin:0 0 6px">Tonight's choices <span style="float:right;font:700 12px 'Josefin Sans',sans-serif;color:var(--muted);margin-top:4px">${c.waiting.length ? "waiting on " + c.waiting.length : "all in"}</span></h2>${c.html}`;
+    if (c.waiting.length) {
+      html += `<h2>Wait while the town chooses</h2><p>Players with a role are choosing on their phones. Each choice appears below as it comes in. You don't need to press anything yet.</p>
+        <div class="say"><span class="k">READ ALOUD</span>“${escapeHtml(pick(LINES.night, round - 1))}”</div>
+        <button class="gold" disabled>Reveal the morning</button><p class="why">Still waiting on: <b>${escapeHtml(c.waiting.join(", "))}</b></p>`;
+    } else {
+      html += `<h2>Everyone has chosen</h2><p>When you're ready, reveal the morning. ${suspense ? (fxAllowed() ? "Players' phones will say “listen to the narrator” until you play the animation." : "You'll get a summary and a line to read.") : "The animation plays on every phone straight away, and you'll get a line to read."}</p>
+        <button class="gold" onclick="resolveNight()">Reveal the morning</button>`;
+    }
+  } else if (phase === "morning") {
+    html += `<h2>Tell the story, then play the reveal</h2>${narStory(fx.steps || [], "night")}<button class="gold" onclick="playFxForEveryone()">Play it on every phone</button>`;
+  } else if (phase === "discuss") {
+    const isNightFx = fx && (fx.steps || []).some(s => ["kill", "save", "guard", "seance"].includes(s.t)) && !(fx.steps || []).some(s => s.t === "role" && fx.steps.length === 1);
+    const deadUnrevealed = Object.values(players).some(p => !p.alive && !p.revealed);
+    html += `<h2>Let the town argue</h2>`
+      + (isNightFx && !suspense ? `<p>Here's what happened last night.</p>${narStory(fx.steps, "night")}` : "")
+      + `<p>Give everyone a few minutes to talk about who the Mafia might be. Dead players can listen, but not talk or vote. When the talking slows down, open the vote.</p>`
+      + `<div class="say"><span class="k">READ ALOUD</span>“${escapeHtml(pick(LINES.discuss, round))}”</div>`
+      + (deadUnrevealed ? `<p class="tip">Optional: tap a grey card below to reveal that dead player's role to everyone.</p>` : "")
+      + `<button class="gold" onclick="startVote()">Open the vote</button>`;
+  } else if (phase === "vote") {
     const votes = (gameData.votes || {})[round] || {};
-    const rows = Object.entries(players).filter(([,p]) => p.alive).map(([pid, p]) => {
-      const votedFor = votes[pid] ? (players[votes[pid]] ? players[votes[pid]].name : "?") : "waiting...";
-      return `<div class="log-entry"><strong>${escapeHtml(p.name)}:</strong> ${escapeHtml(votedFor)}</div>`;
-    }).join("");
-    document.getElementById("narratorVoteInfo").innerHTML = rows;
+    const alive = Object.entries(players).filter(([, p]) => p.alive);
+    const notYet = alive.filter(([id]) => !votes[id]).map(([, p]) => p.name);
+    const tally = {};
+    Object.entries(votes).forEach(([voter, t]) => { (tally[t] = tally[t] || []).push(pname(voter)); });
+    const rows = Object.entries(tally).sort((a, b) => b[1].length - a[1].length);
+    tallyEl.style.display = "block";
+    tallyEl.innerHTML = `<h2 style="margin:0 0 10px">The vote <span style="float:right;font:700 12px 'Josefin Sans',sans-serif;color:var(--muted);margin-top:4px">${alive.length - notYet.length} of ${alive.length} in</span></h2>`
+      + (rows.length ? rows.map(([t, vs]) => `<div class="row"><span>${escapeHtml(pname(t))}</span><span class="bar"><i style="width:${vs.length / alive.length * 100}%"></i></span><b>${vs.length}</b><div class="who">from ${escapeHtml(vs.join(", "))}</div></div>`).join("") : `<p class="small">No votes yet.</p>`);
+    html += `<h2>${notYet.length ? "Votes are coming in" : "Everyone has voted"}</h2><p>Each living player picks someone on their phone. The most votes is out; a tie means nobody leaves.</p>
+      <div class="say"><span class="k">READ ALOUD</span>“Make your choice on your phone. When everyone's voted, the town's decision is final.”</div>
+      <button class="gold" onclick="resolveVote()">Close the vote</button>
+      <p class="why">${notYet.length ? `Still to vote: <b>${escapeHtml(notYet.join(", "))}</b>. You can wait, or close it now.` : "All votes are in."}</p>`;
+  } else {
+    const pending = fx && fx.wait;
+    html += `<h2>${pending ? "Announce the result, then play it" : "The vote is decided"}</h2>${fx ? narStory(fx.steps || [], "vote") : ""}`
+      + (pending ? `<button class="gold" onclick="playFxForEveryone()">Play it on every phone</button><button class="ghost" onclick="startNextNight()">Then: start night ${round + 1}</button>`
+        : `<button class="gold" onclick="startNextNight()">Start night ${round + 1}</button>`);
   }
-
+  now.innerHTML = html;
+  document.getElementById("narTown").innerHTML = narTown();
   renderNarratorLog();
 }
 
@@ -1501,6 +2304,23 @@ function applyHeartbreak(deadUid, players, snapshot, updates) {
   return `${partnerName} died of heartbreak, unable to live without their love.`;
 }
 
+// Steps that follow any death: heartbreak (if a lover died) and the ending (if the game is over).
+function heartbreakStep(deadUid, players) {
+  const lovers = secretsData.lovers;
+  if (!lovers || (lovers.a !== deadUid && lovers.b !== deadUid)) return null;
+  const partner = lovers.a === deadUid ? lovers.b : lovers.a;
+  return { t: "heart", dead: players[deadUid] ? players[deadUid].name : "?", lover: players[partner] ? players[partner].name : "?" };
+}
+function endingSteps(winner, snapshot) {
+  if (!winner) return [];
+  const steps = [{ t: winner }];
+  const lovers = secretsData.lovers;
+  if (lovers && snapshot[lovers.a] && snapshot[lovers.b] && snapshot[lovers.a].alive && snapshot[lovers.b].alive) {
+    steps.push({ t: "lovers", a: lovers.aName, b: lovers.bName });
+  }
+  return steps;
+}
+
 function resolveNight() {
   const round = gameData.round;
   const nightNode = (secretsData.night || {})[round] || {};
@@ -1517,12 +2337,20 @@ function resolveNight() {
   const secretUpdates = {};
   let text = "";
   let diedUid = null;
+  const steps = [];
+  const nameOf = id => players[id] ? players[id].name : "?";
+  // The Necromancer's séance leaves a public log line on the night it happens.
+  if (Object.values(gameData.log || {}).some(e => e.round === round && typeof e.text === "string" && e.text.indexOf("The Necromancer has reached out") === 0)) {
+    steps.push({ t: "seance" });
+  }
 
   if (!mafiaTarget) {
     text = "The Mafia has no living members left to act.";
   } else if (mafiaTarget === doctorTarget) {
     text = `The Doctor saved ${players[mafiaTarget] ? players[mafiaTarget].name : "someone"}! No one died last night.`;
+    steps.push({ t: "save", name: nameOf(mafiaTarget) });
   } else if (bodyguardTarget && bodyguardUid && mafiaTarget === bodyguardTarget) {
+    steps.push({ t: "guard", bg: nameOf(bodyguardUid), target: nameOf(mafiaTarget) });
     updates["players/" + bodyguardUid + "/alive"] = false;
     if (snapshot[bodyguardUid]) snapshot[bodyguardUid].alive = false;
     diedUid = bodyguardUid;
@@ -1532,11 +2360,16 @@ function resolveNight() {
     if (snapshot[mafiaTarget]) snapshot[mafiaTarget].alive = false;
     diedUid = mafiaTarget;
     text = `The Mafia struck! ${players[mafiaTarget] ? players[mafiaTarget].name : "Someone"} was found dead this morning.`;
+    steps.push({ t: "kill", name: nameOf(mafiaTarget) });
   }
 
   if (diedUid) {
     const heartbreakText = applyHeartbreak(diedUid, players, snapshot, updates);
-    if (heartbreakText) text += " " + heartbreakText;
+    if (heartbreakText) {
+      text += " " + heartbreakText;
+      const hs = heartbreakStep(diedUid, players);
+      if (hs) steps.push(hs);
+    }
   }
 
   if (sheriffTarget) {
@@ -1557,6 +2390,7 @@ function resolveNight() {
   }
 
   pushLog(updates, text);
+  addFx(updates, updates["status"], round, steps.concat(endingSteps(winner, snapshot)), true);
 
   const tasks = [gameRef.update(updates)];
   if (Object.keys(secretUpdates).length > 0) {
@@ -1571,6 +2405,10 @@ function revealRole(pid) {
   const updates = {};
   updates["players/" + pid + "/revealed"] = true;
   pushLog(updates, `${p.name}'s role is revealed: ${ROLE_INFO[role].label}.`);
+  // If the morning animation is still waiting on the narrator, revealing a role plays it first.
+  const old = gameData.fx;
+  const before = (old && old.wait && old.status === gameData.status && old.round === gameData.round) ? (old.steps || []) : [];
+  addFx(updates, gameData.status, gameData.round, before.concat([{ t: "role", name: p.name, role }]), false);
   gameRef.update(updates);
 }
 
@@ -1594,15 +2432,22 @@ function resolveVote() {
   });
 
   const updates = {};
+  const steps = [];
   let text;
   if (!topUid || tie) {
     text = "The vote was tied. No one was eliminated.";
+    steps.push({ t: "tie" });
   } else {
     updates["players/" + topUid + "/alive"] = false;
     if (snapshot[topUid]) snapshot[topUid].alive = false;
     text = `${players[topUid].name} was voted out by the group.`;
+    steps.push({ t: "vote", name: players[topUid].name, votes: maxVotes });
     const heartbreakText = applyHeartbreak(topUid, players, snapshot, updates);
-    if (heartbreakText) text += " " + heartbreakText;
+    if (heartbreakText) {
+      text += " " + heartbreakText;
+      const hs = heartbreakStep(topUid, players);
+      if (hs) steps.push(hs);
+    }
   }
 
   const winner = evaluateWinner(snapshot);
@@ -1616,6 +2461,7 @@ function resolveVote() {
   }
 
   pushLog(updates, text);
+  addFx(updates, updates["status"], round, steps.concat(endingSteps(winner, snapshot)), true);
   gameRef.update(updates);
 }
 
@@ -1624,6 +2470,7 @@ function startNextNight() {
   updates["round"] = gameData.round + 1;
   updates["status"] = "night";
   pushLog(updates, `Round ${gameData.round + 1} begins. Night falls again...`);
+  addFx(updates, "night", gameData.round + 1, [{ t: "night", round: gameData.round + 1 }], false);
   gameRef.update(updates);
 }
 
@@ -1633,7 +2480,14 @@ function renderEnded() {
   const players = gameData.players || {};
   const roles = secretsData.roles || {};
   const winner = gameData.winner;
-  document.getElementById("winnerTitle").textContent = winner === "town" ? "🏆 Town Wins!" : "🔪 Mafia Wins!";
+  document.getElementById("winnerTitle").textContent = winner === "town" ? "The town wins" : "The Mafia wins";
+  const endedFx = document.getElementById("endedFxBox");
+  const endPending = isNarrator && gameData.fx && gameData.fx.wait && gameData.fx.status === "ended";
+  endedFx.style.display = endPending ? "block" : "none";
+  if (endPending) {
+    const st = gameData.fx.steps || [];
+    document.getElementById("endedFxStory").innerHTML = narStory(st, st.some(x => x.t === "vote" || x.t === "tie") ? "vote" : "night");
+  }
   document.getElementById("winnerSub").textContent = winner === "town"
     ? "The village found and eliminated the Mafia."
     : "The Mafia outnumbered the town.";
@@ -1670,6 +2524,11 @@ function escapeHtml(str) {
   div.textContent = str;
   return div.innerHTML;
 }
+
+// Start-up: hold buttons, and the start screen's moonlit town
+bindHolds();
+showArt("heroArt", "hero");
+document.body.classList.add("bare");
 </script>
 </body>
 </html>
